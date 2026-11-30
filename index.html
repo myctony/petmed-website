@@ -224,8 +224,8 @@ dt{font-size:13px;font-weight:600;color:var(--muted)}
 dd{margin:4px 0 0;font-size:18px;font-weight:700}
 
 /* price */
-.price{background:var(--accent);color:#fff;border-radius:32px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;position:relative;overflow:hidden}
-.price::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:48px solid rgba(255,255,255,.08)}
+.price{background:var(--accent);color:#fff;border-radius:32px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;position:relative;overflow:visible}
+.price::before{content:"";position:absolute;inset:0;border-radius:32px;pointer-events:none;background:radial-gradient(circle at calc(100% - 60px) 60px,transparent 91px,rgba(255,255,255,.08) 92px,rgba(255,255,255,.08) 140px,transparent 141px)}
 .price .h2{color:#fff}
 .pcard{background:#fff;color:var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;position:relative}
 .amount{display:flex;align-items:baseline;gap:10px}
@@ -266,7 +266,8 @@ html.lenis,html.lenis body{height:auto}
 .shader.live{opacity:1}
 #heroShader{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
 .dark{isolation:isolate;overflow:hidden}
-.manifesto{padding:150px 0 70px}
+.manifesto{padding-top:150px;padding-bottom:70px}
+@media (max-width:700px){.manifesto{padding-top:90px;padding-bottom:50px}}
 .manifesto p{font-family:var(--display);font-size:clamp(34px,5.4vw,78px);line-height:1.06;letter-spacing:-.01em;max-width:1120px}
 .manifesto .hi{color:var(--accent)}
 .js-scrub .manifesto .mw{opacity:.13}
@@ -289,8 +290,40 @@ html.lenis,html.lenis body{height:auto}
 .fprog{display:none;height:4px;border-radius:2px;background:var(--line);overflow:hidden;width:min(360px,60vw);margin-left:max(24px,calc((100vw - var(--wrap)) / 2 + 24px))}
 .fprog i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
 #features.hmode .fprog{display:block}
+
+/* ===== pets ===== */
+.walk{position:relative;height:150px;margin-top:64px;margin-bottom:34px;border-bottom:2px solid var(--line)}
+.walk .dog{position:absolute;bottom:-3px;right:58px;width:172px;height:auto;overflow:visible;will-change:transform}
+.js-scrub .walk .dog{right:auto;left:0}
+.walk .dbowl{position:absolute;right:0;bottom:-3px;width:84px;height:auto;overflow:visible}
+.prints{position:absolute;left:6px;bottom:-26px;height:16px;width:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='16' viewBox='0 0 46 16'%3E%3Cg fill='%23B3C2EA'%3E%3Cellipse cx='11' cy='10.5' rx='4.6' ry='3.6'/%3E%3Ccircle cx='5.5' cy='5' r='1.9'/%3E%3Ccircle cx='10' cy='3' r='1.9'/%3E%3Ccircle cx='15' cy='4.2' r='1.9'/%3E%3C/g%3E%3C/svg%3E") repeat-x left center;pointer-events:none}
+.dog .tail{transform-box:fill-box;transform-origin:92% 92%;animation:wag .46s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.dog .head{transform-box:fill-box;transform-origin:14% 78%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dog.eating .head{transform:rotate(26deg);animation:nibble .5s ease-in-out .45s infinite alternate}
+@keyframes nibble{from{transform:rotate(26deg)}to{transform:rotate(20deg)}}
+.dog.eating .tail{animation-duration:.22s}
+.dog .leg{transform-box:fill-box;transform-origin:50% 10%}
+.dog .leg.a{transform:rotate(calc(var(--sw,0) * 26deg))}
+.dog .leg.b{transform:rotate(calc(var(--sw,0) * -26deg))}
+.dog .dog-bob{transform:translateY(calc(var(--bob,0) * -2.6px))}
+.catbox{position:absolute;right:34px;bottom:100%;width:124px;height:0;pointer-events:none}
+.catwrap{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:124/86;overflow:hidden}
+.cat{display:block;width:100%;height:auto;transform:translateY(104%);transition:transform .9s cubic-bezier(.3,1.5,.5,1) .7s}
+.reveal.in .cat{transform:translateY(7%)}
+.cat .eyeset{transform-box:fill-box;transform-origin:50% 50%;animation:catblink 5.5s infinite}
+@keyframes catblink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+.cat .earR{transform-box:fill-box;transform-origin:20% 100%;animation:eartwitch 7s infinite}
+@keyframes eartwitch{0%,60%,68%,100%{transform:rotate(0)}63%{transform:rotate(9deg)}66%{transform:rotate(-3deg)}}
+.catpaw{position:absolute;top:-8px;width:21%;aspect-ratio:26/20;border-radius:12px 12px 10px 10px;background:#F2994A;border:2.5px solid var(--ink);opacity:0;transform:translateY(-10px);transition:opacity .3s 1.35s,transform .4s cubic-bezier(.3,1.5,.5,1) 1.35s}
+.catpaw::before,.catpaw::after{content:"";position:absolute;bottom:2px;width:2px;height:6px;border-radius:1px;background:var(--ink);opacity:.55}
+.catpaw::before{left:33%}.catpaw::after{right:33%}
+.catpaw.l{left:9%}.catpaw.r{right:9%}
+.reveal.in .catpaw{opacity:1;transform:none}
+@media (max-width:700px){.walk{height:118px}.walk .dog{width:132px;right:46px}.walk .dbowl{width:66px}.catbox{width:96px;right:22px}.pcard{margin-top:34px}}
 @media (prefers-reduced-motion:reduce){
   .wd > span{transform:none}
+  .cat{transform:translateY(7%)}
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal,.fade{opacity:1;transform:none}
   .hero h1 .line > span{transform:none}
@@ -391,6 +424,31 @@ html.lenis,html.lenis body{height:auto}
 
 <section class="wrap manifesto" aria-label="The idea">
   <p id="manifesto">Every day, on schedule, a pill has to get into your pet. <span class="hi">PetMed makes it part of dinner.</span></p>
+  <div class="walk" id="walk" aria-hidden="true">
+    <div class="prints" id="prints"></div>
+    <svg class="dbowl" viewBox="0 0 90 50"><path d="M8,16 H82 L72,46 H18 Z" fill="#C9D1E3" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="45" cy="16" rx="37" ry="9" fill="#8591AE" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/><g fill="#B9773E"><circle cx="34" cy="14" r="4"/><circle cx="46" cy="16" r="4"/><circle cx="57" cy="13" r="4"/></g><circle cx="41" cy="11" r="3.4" fill="#F2994A"/></svg>
+    <svg class="dog" id="dog" viewBox="0 0 214 140">
+      <g class="dog-bob">
+        <g class="tail"><path d="M46,72 C28,66 14,48 20,28 C30,42 42,52 56,58 Z" fill="#E9B781" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="leg a"><rect x="60" y="86" width="14" height="46" rx="7" fill="#CF975B" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="leg b"><rect x="124" y="86" width="14" height="46" rx="7" fill="#CF975B" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="leg b"><rect x="46" y="86" width="15" height="48" rx="7.5" fill="#E9B781" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="leg a"><rect x="138" y="86" width="15" height="48" rx="7.5" fill="#E9B781" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/></g>
+        <rect x="40" y="54" width="116" height="48" rx="24" fill="#E9B781" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M76,56 C90,53 112,53 122,56 C118,72 88,74 76,56 Z" fill="#C98A4B"/>
+        <g class="head">
+          <rect x="139" y="50" width="15" height="30" rx="6" fill="#2350D8" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round" transform="rotate(-20 146 65)"/>
+          <circle cx="152" cy="84" r="5.5" fill="#F2994A" stroke="#0B1F5B" stroke-width="2.5"/>
+          <circle cx="166" cy="46" r="25" fill="#E9B781" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="174" y="44" width="35" height="22" rx="11" fill="#F7E3CB" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="205" cy="51" r="4.6" fill="#0B1F5B"/>
+          <path d="M186,60 q6,5 12,0" fill="none" stroke="#0B1F5B" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="171" cy="40" r="3.7" fill="#0B1F5B"/><circle cx="172.2" cy="38.7" r="1.1" fill="#fff"/>
+          <path d="M151,25 C138,30 133,54 142,69 C153,62 159,44 161,27 Z" fill="#B9773E" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
 </section>
 
 <section class="wrap sec" style="padding-bottom:40px">
@@ -611,6 +669,19 @@ html.lenis,html.lenis body{height:auto}
       <p style="font-size:18px;line-height:1.6;opacity:.92">No subscription, no proprietary refill pods. You fill PetMed with your pet's own food and prescription.</p>
     </div>
     <div class="pcard">
+      <div class="catbox" aria-hidden="true">
+        <div class="catwrap"><svg class="cat" id="cat" viewBox="0 0 124 86">
+          <path d="M20,46 L22,6 L54,28 Z" fill="#F2994A" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/><path d="M28,35 L29,17 L43,27 Z" fill="#FFD9C2"/>
+          <g class="earR"><path d="M104,46 L102,6 L70,28 Z" fill="#F2994A" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/><path d="M96,35 L95,17 L81,27 Z" fill="#FFD9C2"/></g>
+          <ellipse cx="62" cy="62" rx="47" ry="37" fill="#F2994A" stroke="#0B1F5B" stroke-width="3" stroke-linejoin="round"/>
+          <g stroke="#C97A32" stroke-width="4.5" stroke-linecap="round"><path d="M62,27 v12"/><path d="M49,29 v9"/><path d="M75,29 v9"/></g>
+          <g class="eyeset"><ellipse cx="43" cy="60" rx="10.5" ry="11.5" fill="#fff" stroke="#0B1F5B" stroke-width="2.5"/><ellipse cx="81" cy="60" rx="10.5" ry="11.5" fill="#fff" stroke="#0B1F5B" stroke-width="2.5"/>
+            <g id="pupils"><ellipse cx="43" cy="60" rx="4.4" ry="6.8" fill="#0B1F5B"/><ellipse cx="81" cy="60" rx="4.4" ry="6.8" fill="#0B1F5B"/></g></g>
+          <path d="M57.5,72 h9 l-4.5,5.5 z" fill="#FFD9C2" stroke="#0B1F5B" stroke-width="1.6" stroke-linejoin="round"/>
+          <g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M28,74 L5,70"/><path d="M28,79 L5,83"/><path d="M96,74 L119,70"/><path d="M96,79 L119,83"/></g>
+        </svg></div>
+        <span class="catpaw l"></span><span class="catpaw r"></span>
+      </div>
       <p class="amount"><b>$<span id="priceNum" style="font-size:inherit;color:inherit">270</span></b><span>one-time</span></p>
       <ul class="checks">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PetMed unit with food bin and portion stage</li>
@@ -1004,6 +1075,28 @@ html.lenis,html.lenis body{height:auto}
     window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
   }
+
+  /* ===== pets ===== */
+  var cat = document.getElementById('cat'), pupils = document.getElementById('pupils');
+  if (cat && pupils) window.addEventListener('pointermove', function(e){
+    var r = cat.getBoundingClientRect(); if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.7), d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 140);
+    pupils.setAttribute('transform', 'translate(' + (dx / d * 4.6 * k).toFixed(2) + ',' + (dy / d * 3.6 * k).toFixed(2) + ')');
+  }, { passive: true });
+
+  if (hasGsap && !reduce) {
+    /* the dog walks to the bowl as you scroll */
+    var walk = document.getElementById('walk'), dog = document.getElementById('dog'), prints = document.getElementById('prints');
+    var travel = function(){ var bw = walk.querySelector('.dbowl').getBoundingClientRect().width; return Math.max(0, walk.clientWidth - dog.getBoundingClientRect().width - bw * 0.62); };
+    gsap.to(dog, { x: travel, ease: 'none',
+      scrollTrigger: { trigger: '.manifesto', start: 'top 72%', end: 'bottom 42%', scrub: 0.7, invalidateOnRefresh: true, refreshPriority: 3 },
+      onUpdate: function(){
+        var x = gsap.getProperty(dog, 'x'), t = travel(), sw = Math.sin(x / 8.5);
+        dog.style.setProperty('--sw', sw.toFixed(3)); dog.style.setProperty('--bob', Math.abs(sw).toFixed(3));
+        prints.style.width = Math.max(0, x - 6) + 'px';
+        dog.classList.toggle('eating', t > 0 && x / t > 0.985);
+      } });
+  } else { var dg = document.getElementById('dog'); if (dg) dg.classList.add('eating'); }
 
   /* price count-up when visible */
   var priceEl = document.getElementById('priceNum');

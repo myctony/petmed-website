@@ -19,7 +19,7 @@ It's a single static page with no build step. To run it locally, download or clo
 | Features | Six feature cards |
 | Safety | Whole pills by default; crushing only with vet approval |
 | Compare | PetMed vs. pill pockets, handheld pill dispenser, timed auto-feeder |
-| Specs | Prototype dimensions (7 × 9 × 17 in exterior, 6 × 6 × 10 in food bin) |
+| Specs | Labelled drawing of the prototype (lift-off cap, medicine wheel, food window, bowl in a rounded foot) with its dimensions |
 | Pricing | $270 one-time, no subscription (matches the team deck) |
 | FAQ | Six common questions |
 
@@ -33,6 +33,8 @@ It's a single static page with no build step. To run it locally, download or clo
 | Statement text lights up word by word | GSAP ScrollTrigger (scrub) |
 | Flowing gradient behind the hero and the Safety section | A small WebGL fragment shader, no library |
 | Headings rise in word by word; ticker speeds up with scroll velocity | CSS + IntersectionObserver; Web Animations API |
+| A dog walks to its bowl as you scroll, leaving paw prints | GSAP ScrollTrigger (scrub) driving an inline SVG |
+| A cat peeks over the pricing card and watches the cursor | CSS reveal + pointer tracking |
 
 GSAP and Lenis load from public CDNs. If they fail to load, or on phones and small windows, the page falls back to the plain layout: nothing is hidden behind the effects. Motion is turned off automatically for visitors whose system is set to reduce motion.
 
