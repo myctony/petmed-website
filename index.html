@@ -7,19 +7,19 @@
 <meta name="description" content="PetMed serves your pet's meal and medicine on schedule, with the pill tucked into something they actually want to eat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --ink:#0E1F1A; --muted:#3E514A; --ground:#F2F5F4; --paper:#FFFFFF;
-  --line:#DCE5E0; --mint:#DCE8E2; --accent:#136B52; --dose:#F2994A; --given:#2B3D37;
-  --display:'Bricolage Grotesque',Inter,system-ui,sans-serif;
-  --body:Inter,system-ui,-apple-system,sans-serif;
+  --ink:#0B1F5B; --muted:#46536E; --ground:#F1F3F8; --paper:#FFFFFF;
+  --line:#D7DEEC; --mint:#DDE6FF; --accent:#2350D8; --dose:#F2994A; --given:#2A3F86;
+  --display:'DM Serif Display',Georgia,serif;
+  --body:Outfit,system-ui,-apple-system,sans-serif;
   --wrap:1200px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em;margin:0}
 p{margin:0}
 a{color:var(--accent)}
 a:hover{color:var(--ink)}
@@ -32,8 +32,8 @@ a:hover{color:var(--ink)}
 
 /* progress + nav */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--dose);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-header.nav{position:sticky;top:0;z-index:50;background:rgba(242,245,244,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
-header.nav.scrolled{border-color:var(--line);box-shadow:0 8px 30px -22px rgba(14,31,26,.5)}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(241,243,248,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.nav.scrolled{border-color:var(--line);box-shadow:0 8px 30px -22px rgba(11,31,91,.5)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;transition:height .3s}
 header.nav.scrolled .nav-in{height:60px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
@@ -61,7 +61,7 @@ header.nav.scrolled .nav-in{height:60px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background-color .2s,color .2s;will-change:transform}
-.btn:hover{box-shadow:0 12px 26px -14px rgba(14,31,26,.6)}
+.btn:hover{box-shadow:0 12px 26px -14px rgba(11,31,91,.6)}
 .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{color:#fff}
 .btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{color:#fff}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
@@ -87,7 +87,7 @@ header.nav.scrolled .nav-in{height:60px}
 .facts i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:540px}
 .blob{position:absolute;width:min(470px,92%);aspect-ratio:1;border-radius:50%;background:var(--mint)}
-.orbit{position:absolute;width:min(560px,108%);aspect-ratio:1;border-radius:50%;border:2px dashed #B7CBC2;animation:spin 60s linear infinite}
+.orbit{position:absolute;width:min(560px,108%);aspect-ratio:1;border-radius:50%;border:2px dashed #B3C2EA;animation:spin 60s linear infinite}
 .orbit::before{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--dose);border:2px solid var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .device{position:relative;width:min(340px,78%);transition:transform .25s ease-out;transform-style:preserve-3d}
@@ -100,14 +100,14 @@ header.nav.scrolled .nav-in{height:60px}
 .kib{animation:kib 2s ease-in infinite}.kb{animation-delay:.35s}.kc{animation-delay:.7s}
 @keyframes kib{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}100%{transform:translateY(24px);opacity:0}}
 .blink{animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.2}}
-.chip{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;box-shadow:0 18px 40px -26px rgba(14,31,26,.6);animation:bob 5s ease-in-out infinite}
+.chip{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;box-shadow:0 18px 40px -26px rgba(11,31,91,.6);animation:bob 5s ease-in-out infinite}
 .chip small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .chip-a{left:0;top:18%}.chip-b{right:0;bottom:16%;animation-delay:-2.5s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:520px){.chip{display:none}}
 
 /* ticker */
-.ticker{background:var(--ink);color:#E8F0EC;overflow:hidden;padding:18px 0}
+.ticker{background:var(--ink);color:#E6ECFF;overflow:hidden;padding:18px 0}
 .marquee{display:flex;width:max-content;animation:marquee 34s linear infinite}
 .ticker:hover .marquee{animation-play-state:paused}
 .marquee span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap}
@@ -120,7 +120,7 @@ section{position:relative}
 .sec-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:40px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 44px -26px rgba(14,31,26,.5);border-color:#C9D6D0}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 44px -26px rgba(11,31,91,.5);border-color:#C5CFE6}
 .card h3{font-size:23px;font-weight:700}
 .card p{font-size:16px;line-height:1.6;color:var(--muted)}
 .num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--dose);line-height:1}
@@ -144,14 +144,14 @@ section{position:relative}
 .tab strong{display:block;font-size:18px}
 .tab small{display:block;font-size:14px;opacity:.85;margin-top:2px}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.panel-box{background:var(--ink);color:#E8F0EC;border-radius:28px;padding:40px;min-height:380px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.panel-box::after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;border:40px solid #1A3029}
+.panel-box{background:var(--ink);color:#E6ECFF;border-radius:28px;padding:40px;min-height:380px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.panel-box::after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;border:40px solid #16307A}
 .panel{position:relative;z-index:1;display:none;flex-direction:column;gap:22px}
 .panel.on{display:flex;animation:swapIn .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes swapIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .panel h3{font-size:34px;font-weight:800;color:#fff}
-.panel p{font-size:18px;line-height:1.6;color:#C4D4CD;max-width:520px}
-.stepcount{position:relative;z-index:1;font-size:14px;font-weight:600;color:#A9BDB5}
+.panel p{font-size:18px;line-height:1.6;color:#C3CEEE;max-width:520px}
+.stepcount{position:relative;z-index:1;font-size:14px;font-weight:600;color:#AEBBE3}
 
 /* planner */
 .band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -189,27 +189,27 @@ section{position:relative}
 .row-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 
 /* safety */
-.dark{background:var(--ink);color:#E8F0EC}
+.dark{background:var(--ink);color:#E6ECFF}
 .dark .h2{color:#fff}
-.dark .lede{color:#C4D4CD}
+.dark .lede{color:#C3CEEE}
 .safety{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:start}
 .sbox{border:1px solid var(--given);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background-color .3s}
-.sbox:hover{border-color:var(--dose);background:#13291F}
+.sbox:hover{border-color:var(--dose);background:#132A6E}
 .sbox h3{font-size:21px;font-weight:700;color:#fff}
-.sbox p{font-size:16px;line-height:1.6;color:#C4D4CD}
+.sbox p{font-size:16px;line-height:1.6;color:#C3CEEE}
 
 /* compare */
 .tablebox{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:24px}
 table{width:100%;min-width:720px;border-collapse:collapse;font-size:16px}
-th,td{padding:18px 16px;border-bottom:1px solid #EEF2F0}
+th,td{padding:18px 16px;border-bottom:1px solid #ECF0F8}
 thead th{font-size:15px;padding:22px 16px;border-bottom:1px solid var(--line)}
 thead th small{display:block;font-weight:500;color:var(--muted);font-size:13px}
 tbody th{text-align:left;padding-left:24px;font-weight:600}
 td{text-align:center}
-.hl{background:#E7F0EC}
+.hl{background:#E4EBFF}
 thead th.hl{color:var(--accent)}
 tbody tr{transition:background-color .2s}
-tbody tr:hover{background:#F7FAF8}
+tbody tr:hover{background:#F6F8FD}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 
 /* specs */
@@ -241,8 +241,8 @@ dd{margin:4px 0 0;font-size:18px;font-weight:700}
 
 /* faq */
 .faq{max-width:900px;margin:0 auto;padding:24px 24px 112px}
-.qa{border-top:1px solid #C9D6D0}
-.qa:last-child{border-bottom:1px solid #C9D6D0}
+.qa{border-top:1px solid #C5CFE6}
+.qa:last-child{border-bottom:1px solid #C5CFE6}
 .qa h3{font-size:20px;font-weight:700}
 .qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:16px 0;background:none;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .qa button:hover{color:var(--accent)}
@@ -253,10 +253,13 @@ dd{margin:4px 0 0;font-size:18px;font-weight:700}
 .ans p{padding:0 56px 24px 0;font-size:17px;line-height:1.65;color:var(--muted)}
 .qa.open .ans{grid-template-rows:1fr}
 
-footer{background:var(--ink);color:#C4D4CD}
+footer{background:var(--ink);color:#C3CEEE}
 footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 footer p{font-size:14px;line-height:1.6;max-width:640px}
 
+h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:400 !important}
+.card h3,.sbox h3,.qa h3{font-size:24px}
+.price{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal,.fade{opacity:1;transform:none}
@@ -270,7 +273,7 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="PetMed home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#136B52"/><rect x="9" y="13" width="16" height="8" rx="4" fill="#fff"/><rect x="17" y="13" width="8" height="8" rx="4" fill="#F2994A"/></svg>
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0B1F5B"/><path d="M15 8h10v7h7v10h-7v7H15v-7H8V15h7z" fill="#FFFFFF"/><g fill="#0B1F5B"><ellipse cx="20" cy="23.2" rx="3.6" ry="3"/><circle cx="15.6" cy="18.6" r="1.6"/><circle cx="18.4" cy="16.2" r="1.6"/><circle cx="21.6" cy="16.2" r="1.6"/><circle cx="24.4" cy="18.6" r="1.6"/></g></svg>
       <span>PetMed</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span></button>
@@ -301,46 +304,46 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
     <div class="orbit" aria-hidden="true"></div>
     <div class="blob" aria-hidden="true" id="blob"></div>
     <div class="chip chip-a" aria-hidden="true"><i class="dot"></i><div>Evening dose<small>Served at 6:00 PM</small></div></div>
-    <div class="chip chip-b" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Pill stayed whole<small>Treat pocket mode</small></div></div>
+    <div class="chip chip-b" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Pill stayed whole<small>Treat pocket mode</small></div></div>
     <div class="device" id="device">
       <div class="floaty">
         <svg viewBox="0 0 320 600" width="100%" role="img" aria-label="Illustration of the PetMed dispenser: a medicine wheel on top drops a pill down a chute while food falls into the bowl below">
-          <ellipse cx="160" cy="582" rx="118" ry="11" fill="rgba(14,31,26,.14)"/>
-          <rect x="50" y="30" width="220" height="530" rx="30" fill="#fff" stroke="#0E1F1A" stroke-width="3"/>
-          <path d="M53 112 V60 a27 27 0 0 1 27 -27 h160 a27 27 0 0 1 27 27 V112 Z" fill="#DCE8E2"/>
-          <line x1="51.5" y1="112" x2="268.5" y2="112" stroke="#0E1F1A" stroke-width="2"/>
-          <rect x="128" y="50" width="64" height="12" rx="6" fill="#0E1F1A"/>
-          <text x="160" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#3E514A">PETMED</text>
-          <circle cx="160" cy="186" r="62" fill="#F2F5F4" stroke="#0E1F1A" stroke-width="3"/>
+          <ellipse cx="160" cy="582" rx="118" ry="11" fill="rgba(11,31,91,.14)"/>
+          <rect x="50" y="30" width="220" height="530" rx="30" fill="#fff" stroke="#0B1F5B" stroke-width="3"/>
+          <path d="M53 112 V60 a27 27 0 0 1 27 -27 h160 a27 27 0 0 1 27 27 V112 Z" fill="#DDE6FF"/>
+          <line x1="51.5" y1="112" x2="268.5" y2="112" stroke="#0B1F5B" stroke-width="2"/>
+          <rect x="128" y="50" width="64" height="12" rx="6" fill="#0B1F5B"/>
+          <text x="160" y="94" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#46536E">PETMED</text>
+          <circle cx="160" cy="186" r="62" fill="#F1F3F8" stroke="#0B1F5B" stroke-width="3"/>
           <g class="wheel">
-            <circle cx="160" cy="186" r="50" fill="#0E1F1A"/>
+            <circle cx="160" cy="186" r="50" fill="#0B1F5B"/>
             <circle cx="160" cy="186" r="38" fill="none" stroke="#F2994A" stroke-width="22" stroke-dasharray="15 2.07"/>
-            <circle cx="160" cy="186" r="22" fill="#fff" stroke="#0E1F1A" stroke-width="2"/>
-            <rect x="157" y="166" width="6" height="12" rx="3" fill="#0E1F1A"/>
+            <circle cx="160" cy="186" r="22" fill="#fff" stroke="#0B1F5B" stroke-width="2"/>
+            <rect x="157" y="166" width="6" height="12" rx="3" fill="#0B1F5B"/>
           </g>
-          <path d="M152 246 h16 l-8 10 z" fill="#136B52"/>
-          <rect x="151" y="258" width="18" height="108" rx="9" fill="#F2F5F4" stroke="#0E1F1A" stroke-width="2"/>
-          <rect class="pillsvg" x="154" y="262" width="12" height="22" rx="6" fill="#F2994A" stroke="#0E1F1A" stroke-width="1.5"/>
-          <rect x="72" y="258" width="64" height="116" rx="12" fill="#F2F5F4" stroke="#0E1F1A" stroke-width="2"/>
+          <path d="M152 246 h16 l-8 10 z" fill="#2350D8"/>
+          <rect x="151" y="258" width="18" height="108" rx="9" fill="#F1F3F8" stroke="#0B1F5B" stroke-width="2"/>
+          <rect class="pillsvg" x="154" y="262" width="12" height="22" rx="6" fill="#F2994A" stroke="#0B1F5B" stroke-width="1.5"/>
+          <rect x="72" y="258" width="64" height="116" rx="12" fill="#F1F3F8" stroke="#0B1F5B" stroke-width="2"/>
           <g fill="#B9773E"><circle cx="86" cy="358" r="6"/><circle cx="114" cy="357" r="6"/><circle cx="106" cy="347" r="6"/><circle cx="84" cy="334" r="5"/><circle cx="98" cy="334" r="6"/><circle cx="124" cy="335" r="5"/></g>
           <g fill="#9C6232"><circle cx="100" cy="361" r="6"/><circle cx="124" cy="362" r="5"/><circle cx="92" cy="346" r="6"/><circle cx="120" cy="345" r="5"/><circle cx="112" cy="333" r="6"/></g>
-          <line x1="78" y1="318" x2="130" y2="318" stroke="#3E514A" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <rect x="184" y="258" width="64" height="44" rx="10" fill="#0E1F1A"/>
-          <text x="216" y="276" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#A9BDB5">NEXT</text>
-          <text x="216" y="293" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#9FE0C4">8:00</text>
-          <circle class="blink" cx="198" cy="320" r="5" fill="#3DDC97"/>
-          <rect x="210" y="316" width="38" height="8" rx="4" fill="#DCE8E2"/>
-          <rect x="88" y="386" width="144" height="52" rx="14" fill="#DCE8E2" stroke="#0E1F1A" stroke-width="2"/>
-          <rect x="146" y="400" width="28" height="24" rx="8" fill="#fff" stroke="#0E1F1A" stroke-width="1.5"/>
+          <line x1="78" y1="318" x2="130" y2="318" stroke="#46536E" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="184" y="258" width="64" height="44" rx="10" fill="#0B1F5B"/>
+          <text x="216" y="276" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" font-weight="700" letter-spacing="1.5" fill="#AEBBE3">NEXT</text>
+          <text x="216" y="293" text-anchor="middle" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#A8C4FF">8:00</text>
+          <circle class="blink" cx="198" cy="320" r="5" fill="#5B8CFF"/>
+          <rect x="210" y="316" width="38" height="8" rx="4" fill="#DDE6FF"/>
+          <rect x="88" y="386" width="144" height="52" rx="14" fill="#DDE6FF" stroke="#0B1F5B" stroke-width="2"/>
+          <rect x="146" y="400" width="28" height="24" rx="8" fill="#fff" stroke="#0B1F5B" stroke-width="1.5"/>
           <rect x="155" y="405" width="10" height="14" rx="5" fill="#F2994A"/>
-          <rect x="78" y="458" width="164" height="78" rx="18" fill="#0E1F1A"/>
+          <rect x="78" y="458" width="164" height="78" rx="18" fill="#0B1F5B"/>
           <circle class="kib" cx="146" cy="478" r="5" fill="#B9773E"/>
           <circle class="kib kb" cx="166" cy="474" r="5" fill="#9C6232"/>
           <circle class="kib kc" cx="178" cy="480" r="4" fill="#F2994A"/>
-          <path d="M108 504 h104 l-10 22 h-84 z" fill="#136B52"/>
-          <rect x="104" y="500" width="112" height="8" rx="4" fill="#136B52"/>
-          <rect x="74" y="556" width="40" height="10" rx="5" fill="#0E1F1A"/>
-          <rect x="206" y="556" width="40" height="10" rx="5" fill="#0E1F1A"/>
+          <path d="M108 504 h104 l-10 22 h-84 z" fill="#2350D8"/>
+          <rect x="104" y="500" width="112" height="8" rx="4" fill="#2350D8"/>
+          <rect x="74" y="556" width="40" height="10" rx="5" fill="#0B1F5B"/>
+          <rect x="206" y="556" width="40" height="10" rx="5" fill="#0B1F5B"/>
         </svg>
       </div>
     </div>
@@ -429,7 +432,7 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
       </div>
       <div class="reveal" style="--d:.1s">
         <div class="days" id="days" role="group" aria-label="Week of doses"></div>
-        <div class="legend"><span><i style="background:#F2994A"></i>Dose loaded</span><span><i style="background:#fff"></i>Empty (meal only)</span><span><i style="background:#2B3D37"></i>Given</span></div>
+        <div class="legend"><span><i style="background:#F2994A"></i>Dose loaded</span><span><i style="background:#fff"></i>Empty (meal only)</span><span><i style="background:#2A3F86"></i>Given</span></div>
         <div class="row-btns">
           <button class="btn btn-accent" id="runBtn">Run next dose</button>
           <button class="btn btn-ghost" id="resetBtn">Reset week</button>
@@ -479,11 +482,11 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
     <table>
       <caption class="sr">How PetMed compares with treat pill pockets, a handheld pill dispenser and a timed auto-feeder</caption>
       <thead><tr>
-        <th scope="col" style="text-align:left;padding-left:24px;font-size:14px;color:#3E514A;font-weight:600">What you need</th>
+        <th scope="col" style="text-align:left;padding-left:24px;font-size:14px;color:#46536E;font-weight:600">What you need</th>
         <th scope="col">Treat pill pockets<small>about $20</small></th>
         <th scope="col">Handheld pill dispenser<small>about $7</small></th>
         <th scope="col">Timed auto-feeder<small>about $65</small></th>
-        <th scope="col" class="hl">PetMed<small>$279</small></th>
+        <th scope="col" class="hl">PetMed<small>$270</small></th>
       </tr></thead>
       <tbody id="cmp"></tbody>
     </table>
@@ -527,12 +530,12 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
       <p style="font-size:18px;line-height:1.6;opacity:.92">No subscription, no proprietary refill pods. You fill PetMed with your pet's own food and prescription.</p>
     </div>
     <div class="pcard">
-      <p class="amount"><b>$<span id="priceNum" style="font-size:inherit;color:inherit">279</span></b><span>one-time</span></p>
+      <p class="amount"><b>$<span id="priceNum" style="font-size:inherit;color:inherit">270</span></b><span>one-time</span></p>
       <ul class="checks">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PetMed unit with food bin and portion stage</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reusable 7-day, 14-dose medicine wheel</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Removable bowl and cleaning-ready parts</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Companion app for setting the schedule</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PetMed unit with food bin and portion stage</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reusable 7-day, 14-dose medicine wheel</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Removable bowl and cleaning-ready parts</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Companion app for setting the schedule</li>
       </ul>
       <a class="btn btn-dark magnet" href="#faq">Questions? Read the FAQ</a>
       <p class="note" style="margin:0">PetMed is a prototype in development and isn't for sale yet.</p>
@@ -549,7 +552,7 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
 <footer>
   <div class="wrap">
     <div class="logo" style="color:#fff">
-      <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><rect x="9" y="13" width="16" height="8" rx="4" fill="#0E1F1A"/><rect x="17" y="13" width="8" height="8" rx="4" fill="#F2994A"/></svg>
+      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FFFFFF"/><path d="M15 8h10v7h7v10h-7v7H15v-7H8V15h7z" fill="#0B1F5B"/><g fill="#FFFFFF"><ellipse cx="20" cy="23.2" rx="3.6" ry="3"/><circle cx="15.6" cy="18.6" r="1.6"/><circle cx="18.4" cy="16.2" r="1.6"/><circle cx="21.6" cy="16.2" r="1.6"/><circle cx="24.4" cy="18.6" r="1.6"/></g></svg>
       <span style="font-size:20px">PetMed</span>
     </div>
     <p>A product concept by Team A3T2, BU Questrom Core, Fall 2026. PetMed is not a medical device; always follow your veterinarian's instructions for any medication.</p>
@@ -672,7 +675,7 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
   var dropPill = document.getElementById('dropPill'), bowl = document.getElementById('bowl');
   function name(i){ return FULL[Math.floor(i / 2)] + ' ' + (i % 2 ? 'evening' : 'morning'); }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
-  function color(i){ return given[i] ? '#2B3D37' : loaded[i] ? '#F2994A' : '#FFFFFF'; }
+  function color(i){ return given[i] ? '#2A3F86' : loaded[i] ? '#F2994A' : '#FFFFFF'; }
   var slotBtns = [];
   DAYS.forEach(function(d, di){
     var col = document.createElement('div'); col.className = 'day';
@@ -700,7 +703,7 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
       b.setAttribute('aria-label', cap(name(i)) + ': ' + (st === 'loaded' ? 'dose loaded' : st) + (i === cur ? ', next over the chute' : ''));
       if (given[i]) g++; else if (loaded[i]) waiting++;
     }
-    disc.style.background = 'repeating-conic-gradient(from ' + from + 'deg, #0E1F1A 0deg 1.6deg, transparent 1.6deg ' + STEP + 'deg), conic-gradient(from ' + from + 'deg, ' + stops.join(', ') + ')';
+    disc.style.background = 'repeating-conic-gradient(from ' + from + 'deg, #0B1F5B 0deg 1.6deg, transparent 1.6deg ' + STEP + 'deg), conic-gradient(from ' + from + 'deg, ' + stops.join(', ') + ')';
     disc.style.transform = 'rotate(' + (-turns * STEP) + 'deg)';
     hubDay.textContent = DAYS[Math.floor(cur / 2)].toUpperCase();
     hubHalf.textContent = cur % 2 ? 'Evening' : 'Morning';
@@ -734,8 +737,8 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
     ['Keeps going while you are away', [0,0,1,1]],
     ['No ongoing purchases', [0,1,1,1]]
   ];
-  var yes = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#136B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Yes"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  var no = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A9A94" stroke-width="2.2" stroke-linecap="round" role="img" aria-label="No"><path d="M7 12h10"/></svg>';
+  var yes = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Yes"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var no = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A93AB" stroke-width="2.2" stroke-linecap="round" role="img" aria-label="No"><path d="M7 12h10"/></svg>';
   document.getElementById('cmp').innerHTML = rows.map(function(r){
     return '<tr><th scope="row">' + r[0] + '</th>' + r[1].map(function(v, j){ return '<td' + (j === 3 ? ' class="hl"' : '') + '>' + (v ? yes : no) + '</td>'; }).join('') + '</tr>';
   }).join('');
@@ -774,7 +777,7 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
       var t0 = performance.now();
       (function tick(now){
         var f = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - f, 3);
-        priceEl.textContent = Math.round(279 * e);
+        priceEl.textContent = Math.round(270 * e);
         if (f < 1) requestAnimationFrame(tick);
       })(t0);
     }, { threshold: 0.6 });

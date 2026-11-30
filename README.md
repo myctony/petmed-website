@@ -21,7 +21,7 @@ It's a single static page with no build step and no dependencies.
 | Safety | Whole pills by default; crushing only with vet approval |
 | Compare | PetMed vs. pill pockets, handheld pill dispenser, timed auto-feeder |
 | Specs | Prototype dimensions (7 × 9 × 17 in exterior, 6 × 6 × 10 in food bin) |
-| Pricing | $279 one-time, no subscription |
+| Pricing | $270 one-time, no subscription (matches the team deck) |
 | FAQ | Six common questions |
 
 Motion is turned off automatically for visitors whose system is set to reduce motion.
@@ -30,7 +30,7 @@ Motion is turned off automatically for visitors whose system is set to reduce mo
 
 Everything — HTML, CSS and JavaScript — lives in `index.html`.
 
-- **Colors** are CSS variables at the top of the `<style>` block (`--accent`, `--dose`, `--ink`, …).
+- **Colors** are CSS variables at the top of the `<style>` block: `--ink` is the deck navy (#0B1F5B), `--accent` the brighter blue, `--dose` the orange used for pills.
 - **Comparison table rows** and **FAQ questions** are arrays near the bottom of the `<script>` block.
 - **Copy** is plain HTML in each `<section>`.
 
