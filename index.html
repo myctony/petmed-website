@@ -214,14 +214,10 @@ tbody tr:hover{background:#F6F8FD}
 
 /* specs */
 .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:center}
-.box3d{position:relative;width:150px;height:340px;margin:60px auto 20px 40%}
-@media (max-width:700px){.box3d{margin:60px auto 20px}}
-.box3d .side{position:absolute;left:150px;top:-10px;width:64px;height:340px;background:var(--mint);border:3px solid var(--ink);transform:skewY(-30deg);transform-origin:left top}
-.box3d .front{position:absolute;inset:0;background:#fff;border:3px solid var(--ink);border-radius:4px}
-.box3d .w{position:absolute;left:50%;top:30px;margin-left:-34px;width:68px;height:68px;border-radius:50%;border:3px solid var(--ink);background:var(--dose);animation:tick 14s steps(14) infinite}
-.box3d .w::before{content:"";position:absolute;left:50%;top:6px;width:4px;height:18px;margin-left:-2px;background:var(--ink);border-radius:2px}
-.box3d .b{position:absolute;left:22px;right:22px;bottom:26px;height:54px;border-radius:12px;background:var(--ink)}
-.box3d em{position:absolute;font-style:normal;font-weight:700;font-size:15px}
+.specfig{display:block;width:min(500px,100%);height:auto;margin:0 auto;overflow:visible}
+.specfig text{font-family:var(--body)}
+.specfig .cap{animation:caplift 8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes caplift{0%,38%{transform:translateY(0)}52%,84%{transform:translateY(-34px)}98%,100%{transform:translateY(0)}}
 dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
 dl div{padding:16px 0;border-top:1px solid var(--line)}
 dt{font-size:13px;font-weight:600;color:var(--muted)}
@@ -540,13 +536,54 @@ html.lenis,html.lenis body{height:auto}
 
 <section id="specs" class="band">
   <div class="wrap sec specs">
-    <div class="reveal" aria-hidden="true">
-      <div class="box3d">
-        <div class="side"></div><div class="front"></div><div class="w"></div><div class="b"></div>
-        <em style="left:0;right:0;top:-40px;text-align:center">7 in</em>
-        <em style="left:-64px;top:50%;margin-top:-10px">17 in</em>
-        <em style="left:196px;top:-52px">9 in</em>
-      </div>
+    <div class="reveal">
+      <svg class="specfig" viewBox="38 -6 470 432" role="img" aria-label="Drawing of the PetMed prototype: a tall tower 7 inches wide, 9 inches deep and 17 inches tall, with a lift-off cap over the medicine wheel, a small food window on the front, and a steel bowl sitting in a rounded foot at the base">
+        <defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#EEF1F7"/><stop offset=".45" stop-color="#B9C2D6"/><stop offset="1" stop-color="#8591AE"/></linearGradient></defs>
+        <ellipse cx="200" cy="376" rx="150" ry="15" fill="rgba(11,31,91,.10)"/>
+        <!-- body -->
+        <g stroke="#0B1F5B" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M232,120 L307,77 L307,317 L232,360 Z" fill="#DDE6FF"/>
+          <path d="M120,120 H232 V360 H120 Z" fill="#FFFFFF"/>
+          <path d="M120,120 L195,77 L307,77 L232,120 Z" fill="#F1F3F8"/>
+        </g>
+        <g stroke="#0B1F5B" stroke-width="1.5" opacity=".45" fill="none"><path d="M120,232 H232 L307,189"/><path d="M120,268 H232 L307,225"/></g>
+        <!-- medicine wheel on top of the body, under the cap -->
+        <g transform="translate(0,5) matrix(112 0 75 -43 120 120)"><circle cx=".5" cy=".5" r=".4" fill="#C97A32"/></g>
+        <g transform="matrix(112 0 75 -43 120 120)" stroke="#0B1F5B" stroke-width="1.6"><circle cx=".5" cy=".5" r=".4" fill="#F2994A" vector-effect="non-scaling-stroke"/><g vector-effect="non-scaling-stroke" opacity=".7" style="vector-effect:non-scaling-stroke"><line x1=".5" y1=".5" x2="0.860" y2="0.500" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.824" y2="0.656" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.724" y2="0.781" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.580" y2="0.851" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.420" y2="0.851" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.276" y2="0.781" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.176" y2="0.656" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.140" y2="0.500" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.176" y2="0.344" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.276" y2="0.219" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.420" y2="0.149" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.580" y2="0.149" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.724" y2="0.219" vector-effect="non-scaling-stroke"/><line x1=".5" y1=".5" x2="0.824" y2="0.344" vector-effect="non-scaling-stroke"/></g><circle cx=".5" cy=".5" r=".12" fill="#FFFFFF" vector-effect="non-scaling-stroke"/></g>
+        <!-- food window + spout -->
+        <rect x="152" y="282" width="48" height="30" rx="7" fill="#0B1F5B"/>
+        <path d="M157,309 H195 L188,320 H150 Z" fill="#2A3F86"/>
+        <!-- rounded foot + steel bowl -->
+        <path d="M94.8,358.0 L95.1,356.2 L95.8,354.4 L97.0,352.6 L98.6,350.8 L100.7,349.1 L103.2,347.5 L106.0,345.9 L109.3,344.5 L113.0,343.1 L117.0,341.9 L121.3,340.8 L125.8,339.8 L130.6,339.0 L135.6,338.3 L140.8,337.7 L146.1,337.3 L151.4,337.1 L156.8,337.0 L162.2,337.1 L167.6,337.3 L172.9,337.7 L178.1,338.3 L183.0,339.0 L232.0,346.0 L232.0,360.0 L216.7,377.4 L215.1,379.2 L213.0,380.9 L210.5,382.5 L207.6,384.0 L204.3,385.5 L200.7,386.8 L196.7,388.1 L192.4,389.2 L187.8,390.2 L183.0,391.0 L178.1,391.7 L172.9,392.3 L167.6,392.7 L162.2,392.9 L156.8,393.0 L151.4,392.9 L146.1,392.7 L140.8,392.3 L135.6,391.7 L130.6,391.0 L125.8,390.2 L121.3,389.2 L117.0,388.1 L113.0,386.8 L109.3,385.5 L106.0,384.0 L103.2,382.5 L100.7,380.9 L98.6,379.2 L97.0,377.4 L95.8,375.6 L95.1,373.8 L94.8,372.0 Z" fill="#0B1F5B"/>
+        <path d="M94.8,358.0 L95.1,356.2 L95.8,354.4 L97.0,352.6 L98.6,350.8 L100.7,349.1 L103.2,347.5 L106.0,345.9 L109.3,344.5 L113.0,343.1 L117.0,341.9 L121.3,340.8 L125.8,339.8 L130.6,339.0 L135.6,338.3 L140.8,337.7 L146.1,337.3 L151.4,337.1 L156.8,337.0 L162.2,337.1 L167.6,337.3 L172.9,337.7 L178.1,338.3 L183.0,339.0 L232.0,346.0 L216.7,363.4 L215.1,365.2 L213.0,366.9 L210.5,368.5 L207.6,370.0 L204.3,371.5 L200.7,372.8 L196.7,374.1 L192.4,375.2 L187.8,376.2 L183.0,377.0 L178.1,377.7 L172.9,378.3 L167.6,378.7 L162.2,378.9 L156.8,379.0 L151.4,378.9 L146.1,378.7 L140.8,378.3 L135.6,377.7 L130.6,377.0 L125.8,376.2 L121.3,375.2 L117.0,374.1 L113.0,372.8 L109.3,371.5 L106.0,370.0 L103.2,368.5 L100.7,366.9 L98.6,365.2 L97.0,363.4 L95.8,361.6 L95.1,359.8 Z" fill="#16307A" stroke="#0B1F5B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M114.8,330.0 L115.0,328.8 L115.5,327.6 L116.3,326.5 L117.4,325.4 L118.8,324.3 L120.5,323.2 L122.4,322.2 L124.7,321.3 L127.1,320.4 L129.8,319.6 L132.8,318.9 L135.8,318.3 L139.1,317.8 L142.5,317.3 L146.0,316.9 L149.6,316.7 L153.2,316.6 L156.8,316.5 L160.5,316.6 L164.1,316.7 L167.7,316.9 L171.2,317.3 L174.6,317.8 L177.8,318.3 L180.9,318.9 L183.8,319.6 L186.5,320.4 L189.0,321.3 L191.2,322.2 L193.2,323.2 L194.9,324.3 L196.3,325.4 L197.4,326.5 L198.2,327.6 L198.7,328.8 L198.8,330.0 L198.7,331.2 L198.2,332.3 L186.4,358.7 L185.8,359.6 L185.0,360.4 L184.0,361.2 L182.8,362.0 L181.4,362.7 L179.8,363.4 L178.1,364.1 L176.1,364.6 L174.1,365.2 L171.8,365.6 L169.5,366.1 L167.1,366.4 L164.6,366.6 L162.1,366.8 L159.5,367.0 L156.8,367.0 L154.2,367.0 L151.6,366.8 L149.1,366.6 L146.6,366.4 L144.2,366.1 L141.8,365.6 L139.6,365.2 L137.6,364.6 L135.6,364.1 L133.9,363.4 L132.3,362.7 L130.9,362.0 L129.7,361.2 L128.7,360.4 L127.9,359.6 L127.3,358.7 L115.5,332.3 L115.0,331.2 Z" fill="url(#steel)" stroke="#0B1F5B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M198.8,330.0 L198.7,331.2 L198.2,332.3 L197.4,333.5 L196.3,334.6 L194.9,335.7 L193.2,336.7 L191.2,337.7 L189.0,338.7 L186.5,339.5 L183.8,340.3 L180.9,341.1 L177.8,341.7 L174.6,342.2 L171.2,342.7 L167.7,343.0 L164.1,343.3 L160.5,343.4 L156.8,343.5 L153.2,343.4 L149.5,343.3 L146.0,343.0 L142.5,342.7 L139.1,342.2 L135.8,341.7 L132.8,341.1 L129.8,340.3 L127.1,339.5 L124.7,338.7 L122.4,337.7 L120.5,336.7 L118.8,335.7 L117.4,334.6 L116.3,333.5 L115.5,332.3 L115.0,331.2 L114.8,330.0 L115.0,328.8 L115.5,327.6 L116.3,326.5 L117.4,325.4 L118.8,324.3 L120.5,323.2 L122.4,322.3 L124.7,321.3 L127.1,320.4 L129.8,319.7 L132.8,318.9 L135.8,318.3 L139.1,317.8 L142.5,317.3 L146.0,317.0 L149.5,316.7 L153.2,316.5 L156.8,316.5 L160.5,316.5 L164.1,316.7 L167.7,317.0 L171.2,317.3 L174.6,317.8 L177.8,318.3 L180.9,318.9 L183.8,319.7 L186.5,320.4 L189.0,321.3 L191.2,322.3 L193.2,323.2 L194.9,324.3 L196.3,325.4 L197.4,326.5 L198.2,327.6 L198.7,328.8 Z" fill="#D9DFEC" stroke="#0B1F5B" stroke-width="2"/>
+        <path d="M192.8,333.0 L192.7,333.9 L192.3,334.8 L191.6,335.7 L190.7,336.6 L189.5,337.4 L188.0,338.2 L186.3,339.0 L184.4,339.7 L182.3,340.4 L180.0,341.0 L177.5,341.6 L174.8,342.1 L172.1,342.5 L169.2,342.9 L166.2,343.1 L163.1,343.3 L160.0,343.5 L156.8,343.5 L153.7,343.5 L150.6,343.3 L147.5,343.1 L144.5,342.9 L141.6,342.5 L138.8,342.1 L136.2,341.6 L133.7,341.0 L131.4,340.4 L129.3,339.7 L127.4,339.0 L125.7,338.2 L124.2,337.4 L123.0,336.6 L122.1,335.7 L121.4,334.8 L121.0,333.9 L120.8,333.0 L121.0,332.1 L121.4,331.2 L122.1,330.3 L123.0,329.4 L124.2,328.6 L125.7,327.7 L127.4,327.0 L129.3,326.2 L131.4,325.6 L133.7,325.0 L136.2,324.4 L138.8,323.9 L141.6,323.5 L144.5,323.1 L147.5,322.9 L150.6,322.7 L153.7,322.5 L156.8,322.5 L160.0,322.5 L163.1,322.7 L166.2,322.9 L169.2,323.1 L172.1,323.5 L174.8,323.9 L177.5,324.4 L180.0,325.0 L182.3,325.6 L184.4,326.2 L186.3,327.0 L188.0,327.7 L189.5,328.6 L190.7,329.4 L191.6,330.3 L192.3,331.2 L192.7,332.1 Z" fill="#7C89A8"/>
+        <g fill="#B9773E"><circle cx="144" cy="335" r="3.5"/><circle cx="157" cy="338" r="3.5"/><circle cx="170" cy="334" r="3.5"/><circle cx="163" cy="331" r="3"/></g><g fill="#F2994A"><circle cx="151" cy="332" r="3"/></g>
+        <circle class="kib" cx="160" cy="312" r="3.2" fill="#B9773E"/><circle class="kib kb" cx="170" cy="312" r="3.2" fill="#9C6232"/>
+        <!-- lift-off cap (rises to show the wheel) -->
+        <g class="cap">
+          <g stroke="#0B1F5B" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M232,88 L307,45 L307,77 L232,120 Z" fill="#BFD0FF"/>
+            <path d="M120,88 H232 V120 H120 Z" fill="#DDE6FF"/>
+            <path d="M120,88 L195,45 L307,45 L232,88 Z" fill="#EEF2FF"/>
+          </g>
+          <rect x="158" y="99" width="36" height="9" rx="4.5" fill="#0B1F5B"/>
+          <!-- width + depth dimensions ride with the cap -->
+          <g stroke="#2350D8" stroke-width="1.5" fill="none"><path d="M195,30 H307 M195,24 V36 M307,24 V36"/><path d="M110,74 L185,31 M106,67 L114,81 M181,24 L189,38"/></g>
+          <g font-size="15" font-weight="700" fill="#0B1F5B"><text x="251" y="20" text-anchor="middle">7 in</text><text x="138" y="40" text-anchor="end">9 in</text></g>
+          <circle cx="290" cy="71" r="3.5" fill="#2350D8"/><path d="M290,71 H336" stroke="#2350D8" stroke-width="1.5"/>
+          <text x="342" y="69" font-size="14" font-weight="600" fill="#0B1F5B">Lift-off cap</text><text x="342" y="85" font-size="12.5" fill="#46536E">medicine wheel underneath</text>
+        </g>
+        <!-- height -->
+        <g stroke="#2350D8" stroke-width="1.5" fill="none"><path d="M98,88 V360 M92,88 H104 M92,360 H104"/></g>
+        <text x="88" y="229" font-size="15" font-weight="700" fill="#0B1F5B" text-anchor="end">17 in</text>
+        <!-- callouts -->
+        <g stroke="#2350D8" stroke-width="1.5"><path d="M290,150 H336"/><path d="M290,222 H336"/><path d="M196,290 L336,290"/><path d="M196,340 L336,340"/></g>
+        <g fill="#2350D8"><circle cx="290" cy="150" r="3.5"/><circle cx="290" cy="222" r="3.5"/><circle cx="196" cy="290" r="3.5"/><circle cx="196" cy="340" r="3.5"/></g>
+        <g font-size="14" font-weight="600" fill="#0B1F5B"><text x="342" y="155">Food bin</text><text x="342" y="220">Portion and mixing</text><text x="342" y="288">Food window</text><text x="342" y="338">Steel bowl</text></g>
+        <g font-size="12.5" fill="#46536E"><text x="342" y="236">stages</text><text x="342" y="304">meal drops to the bowl</text><text x="342" y="354">sits in a rounded foot</text></g>
+      </svg>
     </div>
     <div style="display:flex;flex-direction:column;gap:24px">
       <div class="sec-head reveal" style="margin:0">
