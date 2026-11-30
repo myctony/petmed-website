@@ -116,7 +116,7 @@ header.nav.scrolled .nav-in{height:60px}
 
 /* sections */
 section{position:relative}
-.sec{padding:104px 0}
+.sec{padding-top:104px;padding-bottom:104px}
 .sec-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:40px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
@@ -260,7 +260,41 @@ footer p{font-size:14px;line-height:1.6;max-width:640px}
 h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:400 !important}
 .card h3,.sbox h3,.qa h3{font-size:24px}
 .price{background:var(--ink)}
+
+/* ===== scroll-driven layer (Lenis + GSAP ScrollTrigger + WebGL shader) ===== */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+.hero-shell{position:relative;isolation:isolate}
+.shader{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.shader.live{opacity:1}
+#heroShader{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+.dark{isolation:isolate;overflow:hidden}
+.manifesto{padding:150px 0 70px}
+.manifesto p{font-family:var(--display);font-size:clamp(34px,5.4vw,78px);line-height:1.06;letter-spacing:-.01em;max-width:1120px}
+.manifesto .hi{color:var(--accent)}
+.js-scrub .manifesto .mw{opacity:.13}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.wd > span{display:inline-block;transform:translateY(112%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 38ms + .05s)}
+.reveal.in .wd > span{transform:none}
+.scrollhint{display:none;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.scrollhint i{width:22px;height:34px;border-radius:12px;border:2px solid var(--ink);position:relative;display:inline-block}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:wheelhint 1.6s ease-in-out infinite}
+@keyframes wheelhint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+#how.pinmode{padding-top:84px;padding-bottom:36px}
+#how.pinmode #autoBtn{display:none}
+#how.pinmode .scrollhint{display:inline-flex}
+#how.pinmode .panel-box{min-height:350px}
+#features.hmode{max-width:none;padding:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#features.hmode .sec-head{margin-left:max(24px,calc((100vw - var(--wrap)) / 2 + 24px));margin-bottom:36px}
+#features.hmode .ftrack{display:flex !important;flex-wrap:nowrap;gap:24px;width:max-content;padding:10px 24px 30px max(24px,calc((100vw - var(--wrap)) / 2 + 24px));will-change:transform}
+#features.hmode .card{width:420px;flex:none;min-height:290px;padding:36px}
+#features.hmode .card h3{font-size:30px}
+.fprog{display:none;height:4px;border-radius:2px;background:var(--line);overflow:hidden;width:min(360px,60vw);margin-left:max(24px,calc((100vw - var(--wrap)) / 2 + 24px))}
+.fprog i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+#features.hmode .fprog{display:block}
 @media (prefers-reduced-motion:reduce){
+  .wd > span{transform:none}
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal,.fade{opacity:1;transform:none}
   .hero h1 .line > span{transform:none}
@@ -288,6 +322,8 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
 </header>
 
 <main>
+<div class="hero-shell">
+<canvas class="shader" id="heroShader" aria-hidden="true"></canvas>
 <section id="top" class="wrap hero">
   <div class="hero-copy">
     <p class="pill-tag fade f1"><i class="dot"></i>Automatic meal + medication dispenser</p>
@@ -349,12 +385,17 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
     </div>
   </div>
 </section>
+</div>
 
 <div class="ticker" aria-label="Highlights">
   <div class="marquee" id="marquee">
     <span>Meals on schedule</span><span>Pills stay whole by default</span><span>Medicine on its own path</span><span>7 days · 14 doses</span><span>Runs without your phone</span><span>No subscription</span>
   </div>
 </div>
+
+<section class="wrap manifesto" aria-label="The idea">
+  <p id="manifesto">Every day, on schedule, a pill has to get into your pet. <span class="hi">PetMed makes it part of dinner.</span></p>
+</section>
 
 <section class="wrap sec" style="padding-bottom:40px">
   <div class="sec-head reveal">
@@ -375,6 +416,7 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
       <h2 class="h2">From schedule to bowl in four steps.</h2>
     </div>
     <button class="btn btn-ghost btn-sm" id="autoBtn" aria-pressed="false">Pause walkthrough</button>
+    <span class="scrollhint"><i aria-hidden="true"></i>Keep scrolling to step through</span>
   </div>
   <div class="segs" aria-hidden="true"><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div></div>
   <div class="how">
@@ -443,12 +485,12 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
   </div>
 </section>
 
-<section class="wrap sec">
+<section class="wrap sec" id="features">
   <div class="sec-head reveal">
     <p class="eyebrow">Features</p>
     <h2 class="h2">Built around the dose.</h2>
   </div>
-  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <div class="grid3 ftrack" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
     <article class="card reveal"><span class="tag warm">Taste</span><h3>Pills hidden in a treat</h3><p>Each dose arrives inside something your pet wants, like a peanut-butter or pumpkin pocket, so it gets eaten instead of spat out.</p></article>
     <article class="card reveal" style="--d:.08s"><span class="tag">Separation</span><h3>Medicine on its own path</h3><p>Pills never enter the food bin. They travel their own route from the wheel and meet the meal only at the end.</p></article>
     <article class="card reveal" style="--d:.16s"><span class="tag">Meals</span><h3>Measured meals, every day</h3><p>A portion stage measures each meal before it reaches the bowl, so it's useful on healthy days too, not only when a prescription arrives.</p></article>
@@ -456,9 +498,11 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
     <article class="card reveal" style="--d:.08s"><span class="tag">Cleaning</span><h3>Opens up for cleaning</h3><p>A handle opens the body, and the parts that touch food or medicine come out, so no residue carries into the next dose.</p></article>
     <article class="card reveal" style="--d:.16s"><span class="tag">Reliability</span><h3>The schedule lives on the device</h3><p>The app only sets the routine. After that, PetMed runs on its own, with or without your phone nearby.</p></article>
   </div>
+  <div class="fprog" aria-hidden="true"><i id="fprog"></i></div>
 </section>
 
 <section id="safety" class="dark">
+  <canvas class="shader" id="darkShader" aria-hidden="true"></canvas>
   <div class="wrap sec safety">
     <div class="reveal" style="display:flex;flex-direction:column;gap:18px">
       <p class="eyebrow" style="color:#F2994A">Safety first</p>
@@ -559,6 +603,9 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -578,7 +625,7 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
     nav.classList.toggle('scrolled', y > 10);
     bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     var mid = y + window.innerHeight * 0.35, act = -1;
-    sections.forEach(function(s, i){ if (s && s.offsetTop <= mid) act = i; });
+    sections.forEach(function(s, i){ if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.35) act = i; });
     navLinks.forEach(function(a, i){ a.classList.toggle('active', i === act); });
     if (!reduce && y < 900) { blob.style.transform = 'translateY(' + (y * 0.12) + 'px) scale(' + (1 + y / 4000) + ')'; }
     ticking = false;
@@ -593,6 +640,16 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
     menuBtn.setAttribute('aria-expanded', String(open)); links.classList.toggle('open', open);
   });
   links.addEventListener('click', function(e){ if (e.target.closest('a')) { menuBtn.setAttribute('aria-expanded','false'); links.classList.remove('open'); } });
+
+  /* split headings into masked words for the rise-in reveal */
+  document.querySelectorAll('h2.h2').forEach(function(h){
+    var words = h.textContent.trim().split(/\s+/); h.setAttribute('aria-label', h.textContent.trim()); h.textContent = '';
+    words.forEach(function(w, i){
+      var o = document.createElement('span'); o.className = 'wd'; o.setAttribute('aria-hidden', 'true');
+      var n = document.createElement('span'); n.textContent = w; n.style.setProperty('--i', i);
+      o.appendChild(n); h.appendChild(o); if (i < words.length - 1) h.appendChild(document.createTextNode(' '));
+    });
+  });
 
   /* scroll reveal */
   var revs = document.querySelectorAll('.reveal');
@@ -628,16 +685,16 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
   var segs = Array.prototype.slice.call(document.querySelectorAll('.seg i'));
   var autoBtn = document.getElementById('autoBtn'), stepCount = document.getElementById('stepCount');
-  var step = 0, auto = !reduce, DUR = 5200, started = performance.now(), howVisible = false;
+  var step = 0, auto = !reduce, DUR = 5200, started = performance.now(), howVisible = false, pinned = false, pinFrac = 0, pinGo = null;
   function show(i){
     step = i; started = performance.now();
     tabs.forEach(function(t, j){ t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
     panels.forEach(function(p, j){ p.classList.toggle('on', j === i); });
     stepCount.textContent = 'Step ' + (i + 1) + ' of 4';
-    paintSegs(0);
+    paintSegs(pinned ? pinFrac : 0);
   }
   function paintSegs(frac){
-    segs.forEach(function(s, j){ s.style.width = (j < step ? 100 : j === step ? (auto ? frac * 100 : 100) : 0) + '%'; });
+    segs.forEach(function(s, j){ s.style.width = (j < step ? 100 : j === step ? ((auto || pinned) ? frac * 100 : 100) : 0) + '%'; });
   }
   function loop(now){
     if (auto && howVisible) {
@@ -648,12 +705,12 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
   }
   function setAuto(on){ auto = on; autoBtn.textContent = on ? 'Pause walkthrough' : 'Play walkthrough'; autoBtn.setAttribute('aria-pressed', String(!on)); started = performance.now(); paintSegs(0); }
   tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ setAuto(false); show(i); });
+    t.addEventListener('click', function(){ if (pinned && pinGo) { pinGo(i); return; } setAuto(false); show(i); });
     t.addEventListener('keydown', function(e){
       var k = e.key, n = null;
       if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % 4;
       if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i + 3) % 4;
-      if (n !== null) { e.preventDefault(); setAuto(false); show(n); tabs[n].focus(); }
+      if (n !== null) { e.preventDefault(); if (pinned && pinGo) { pinGo(n); } else { setAuto(false); show(n); } tabs[n].focus(); }
     });
   });
   autoBtn.addEventListener('click', function(){ setAuto(!auto); });
@@ -767,6 +824,149 @@ h1,h2,h3,.h2,.num,.tab b,.hub b,.amount b,.marquee span,.logo span{font-weight:4
     list.appendChild(wrap);
   });
   list.querySelector('button').click();
+
+  /* ===== smooth scrolling (Lenis) ===== */
+  var hasGsap = !!(window.gsap && window.ScrollTrigger), lenis = null;
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && !reduce) {
+    try {
+      lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+      if (hasGsap) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      }
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var t = document.querySelector(a.getAttribute('href'));
+          if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: t.id === 'top' ? -80 : -56, duration: 1.2 }); }
+        });
+      });
+      /* ticker speeds up and reverses with scroll velocity */
+      var mAnim = mq.getAnimations ? mq.getAnimations()[0] : null;
+      if (mAnim) lenis.on('scroll', function(e){
+        var v = e.velocity || 0;
+        mAnim.playbackRate = (v < -0.5 ? -1 : 1) * (1 + Math.min(7, Math.abs(v) * 0.22));
+      });
+    } catch (err) { lenis = null; }
+  }
+  function scrollToY(y){ if (lenis) lenis.scrollTo(y, { duration: 1 }); else window.scrollTo({ top: y, behavior: 'smooth' }); }
+
+  /* ===== GPU shader backgrounds (plain WebGL, domain-warped noise) ===== */
+  function hex(h){ return [parseInt(h.substr(1,2),16)/255, parseInt(h.substr(3,2),16)/255, parseInt(h.substr(5,2),16)/255]; }
+  function shader(canvas, cols, speed){
+    var gl; try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); } catch (e) {}
+    if (!gl) return;
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
+      'uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c0,c1,c2,c3;' +
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}' +
+      'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}' +
+      'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.5;' +
+      'vec2 q=vec2(fbm(p+t*.06),fbm(p+vec2(5.2,1.3)-t*.045));' +
+      'float f=fbm(p+1.9*q+(m-.5)*.7);' +
+      'vec3 col=mix(c0,c1,smoothstep(.28,.72,f));' +
+      'col=mix(col,c2,smoothstep(.42,.9,q.x*f*1.9));' +
+      'col=mix(col,c3,smoothstep(.55,.95,q.y)*.55);' +
+      'gl_FragColor=vec4(col,1.);}';
+    function mk(type, src){ var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; }
+    var a = mk(gl.VERTEX_SHADER, vs), b = mk(gl.FRAGMENT_SHADER, fs); if (!a || !b) return;
+    var pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['r','t','m','c0','c1','c2','c3'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
+    cols.forEach(function(c, i){ gl.uniform3fv(U['c' + i], hex(c)); });
+    var mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, visible = false, raf = 0, t0 = performance.now();
+    function size(){ var w = Math.max(2, Math.round(canvas.clientWidth * 0.5)), hh = Math.max(2, Math.round(canvas.clientHeight * 0.5));
+      if (canvas.width !== w || canvas.height !== hh) { canvas.width = w; canvas.height = hh; gl.viewport(0, 0, w, hh); } }
+    function draw(now){
+      size(); mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      gl.uniform2f(U.r, canvas.width, canvas.height); gl.uniform1f(U.t, (now - t0) / 1000 * speed + 12); gl.uniform2f(U.m, mx, my);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (visible && !reduce && !document.hidden) raf = requestAnimationFrame(draw); else raf = 0;
+    }
+    function kick(){ if (!raf) raf = requestAnimationFrame(draw); }
+    var host = canvas.parentElement;
+    host.addEventListener('pointermove', function(e){ var r = host.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = 1 - (e.clientY - r.top) / r.height; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) kick(); }).observe(canvas);
+    else { visible = true; }
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden && visible) kick(); });
+    window.addEventListener('resize', kick);
+    draw(performance.now()); canvas.classList.add('live');
+  }
+  shader(document.getElementById('heroShader'), ['#F1F3F8', '#DDE6FF', '#BFD0FF', '#FFE8D4'], 1);
+  shader(document.getElementById('darkShader'), ['#0B1F5B', '#122B70', '#17348F', '#0A1947'], 0.8);
+
+  /* ===== scroll-driven sections (GSAP ScrollTrigger) ===== */
+  if (hasGsap && !reduce) {
+    document.documentElement.classList.add('js-scrub');
+
+    /* manifesto: words light up as you scroll */
+    var mani = document.getElementById('manifesto'), mwords = [];
+    (function split(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var sp = document.createElement('span'); sp.className = 'mw'; sp.textContent = part; frag.appendChild(sp); mwords.push(sp);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) split(c);
+      });
+    })(mani);
+    gsap.to(mwords, { opacity: 1, ease: 'none', stagger: 0.12,
+      scrollTrigger: { trigger: mani, start: 'top 82%', end: 'bottom 48%', scrub: 0.4, refreshPriority: 3 } });
+
+    var mm = gsap.matchMedia();
+
+    /* how it works: pinned, scroll steps through the four stages */
+    var howSec = document.getElementById('how');
+    mm.add('(min-width: 900px) and (min-height: 730px)', function(){
+      howSec.classList.add('pinmode'); pinned = true; auto = false; pinFrac = 0;
+      var st = ScrollTrigger.create({
+        trigger: howSec, start: 'top top', end: '+=1900', pin: true, anticipatePin: 1, refreshPriority: 2,
+        onUpdate: function(self){
+          var p = Math.min(0.9999, self.progress) * 4, idx = Math.floor(p);
+          pinFrac = p - idx;
+          if (idx !== step) show(idx); else paintSegs(pinFrac);
+        }
+      });
+      pinGo = function(i){ scrollToY(st.start + (st.end - st.start) * ((i + 0.5) / 4)); };
+      show(0);
+      return function(){
+        howSec.classList.remove('pinmode'); pinned = false; pinGo = null;
+        setAuto(true); show(step);
+      };
+    });
+
+    /* features: pinned horizontal scroll */
+    var feat = document.getElementById('features'), track = feat.querySelector('.ftrack'), fprog = document.getElementById('fprog');
+    mm.add('(min-width: 900px) and (min-height: 560px)', function(){
+      feat.classList.add('hmode');
+      function dist(){ return Math.max(0, track.scrollWidth - window.innerWidth); }
+      if (dist() < 120) { feat.classList.remove('hmode'); return; }
+      gsap.to(track, { x: function(){ return -dist(); }, ease: 'none',
+        scrollTrigger: { trigger: feat, start: 'top top', end: function(){ return '+=' + dist(); }, pin: true, scrub: 0.5,
+          anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1,
+          onUpdate: function(self){ fprog.style.transform = 'scaleX(' + self.progress + ')'; } } });
+      return function(){ feat.classList.remove('hmode'); gsap.set(track, { clearProps: 'transform' }); };
+    });
+
+    /* hero device drifts and shrinks as the page scrolls away */
+    gsap.to('.stage', { yPercent: 10, scale: 0.94, ease: 'none',
+      scrollTrigger: { trigger: '.hero-shell', start: 'top top', end: 'bottom top', scrub: true, refreshPriority: 4 } });
+
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  }
 
   /* price count-up when visible */
   var priceEl = document.getElementById('priceNum');

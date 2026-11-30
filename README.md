@@ -4,10 +4,9 @@ Product website for **PetMed**, Team A3T2's automatic meal + medication dispense
 
 ## View it
 
-It's a single static page with no build step and no dependencies.
+**Live site:** https://myctony.github.io/petmed-website/ (GitHub Pages, deployed from `main`).
 
-- **Locally:** download or clone the repo and open `index.html` in any browser.
-- **Hosted preview:** the same page is published as a private Claude artifact; ask Tony for the link.
+It's a single static page with no build step. To run it locally, download or clone the repo and open `index.html` in any browser.
 
 ## What's on the page
 
@@ -24,7 +23,18 @@ It's a single static page with no build step and no dependencies.
 | Pricing | $270 one-time, no subscription (matches the team deck) |
 | FAQ | Six common questions |
 
-Motion is turned off automatically for visitors whose system is set to reduce motion.
+## Scroll effects
+
+| Effect | How it's done |
+|---|---|
+| Smooth, weighted scrolling | [Lenis](https://github.com/darkroomengineering/lenis) |
+| "How it works" pins and steps through its four stages as you scroll | GSAP ScrollTrigger (pin + progress) |
+| Features slide sideways while the page is pinned | GSAP ScrollTrigger (pin + scrub) |
+| Statement text lights up word by word | GSAP ScrollTrigger (scrub) |
+| Flowing gradient behind the hero and the Safety section | A small WebGL fragment shader, no library |
+| Headings rise in word by word; ticker speeds up with scroll velocity | CSS + IntersectionObserver; Web Animations API |
+
+GSAP and Lenis load from public CDNs. If they fail to load, or on phones and small windows, the page falls back to the plain layout: nothing is hidden behind the effects. Motion is turned off automatically for visitors whose system is set to reduce motion.
 
 ## Editing
 
