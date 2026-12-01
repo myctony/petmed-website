@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetMed App — Meals. Meds. Managed.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230B1F5B'/%3E%3Cpath d='M15 8h10v7h7v10h-7v7H15v-7H8V15h7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F5B;--muted:#46536E;--line:#D7DEEC;--soft:#ECF0F8;--ground:#F1F3F8;
+  --food:#B45309;--foodT:#FEF3E7;--med:#2350D8;--medT:#E4EBFF;--ok:#166534;--okT:#E8F5EC}
+*{box-sizing:border-box}
+html,body{margin:0;background:#DDE6FF;color:var(--ink);
+  font-family:Outfit,system-ui,-apple-system,'Segoe UI',sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 12px}
+.phone{width:390px;max-width:100%;height:844px;max-height:calc(100vh - 48px);position:relative;overflow:hidden;
+  background:var(--ground);border-radius:36px;box-shadow:0 24px 70px rgba(11,31,91,.22);font-size:15px;line-height:1.45}
+@media (max-width:430px){body{padding:0}.phone{border-radius:0;height:100vh;max-height:none;width:100%}}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed}
+input{font-family:inherit}
+h1{margin:0;font-family:'DM Serif Display',Georgia,serif;font-size:29px;font-weight:400;letter-spacing:-.2px;line-height:1.12}
+p{margin:0}
+.screen{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;padding:36px 28px 32px}
+.content{position:absolute;top:0;left:0;right:0;bottom:76px;overflow-y:auto}
+.pad{padding:28px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.cap{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.card{border-radius:20px;background:#fff;padding:16px}
+.list{border-radius:20px;background:#fff;padding:4px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--soft)}
+.row:last-child{border-bottom:0}
+.chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.c-ok{background:var(--okT);color:var(--ok)} .c-warn{background:var(--foodT);color:#92400E}
+.c-bad{background:#FDECEC;color:#991B1B} .c-idle{background:var(--soft);color:#334155}
+.btn{height:50px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;font-weight:700}
+.btn:disabled{background:#94A3B8}
+.btn-out{height:50px;border-radius:14px;border:1.5px solid var(--med);background:#fff;color:#1B3CA8;font-size:15px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;display:inline-block}
+.sq{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:20px;font-weight:700}
+.sq:disabled{opacity:.4}
+.note{border-radius:14px;padding:12px 14px;font-size:13.5px}
+.n-warn{background:var(--foodT);color:#7C2D12;border:1px solid #F6D9B8}
+.n-bad{background:#FDECEC;color:#7F1D1D;border:1px solid #F7CACA}
+.bar{display:block;width:100%;height:6px;border-radius:3px;overflow:hidden}
+.bar>span{display:block;height:100%;transition:width .4s}
+.mini{text-align:left;border:0;border-radius:18px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px}
+nav{position:absolute;left:0;right:0;bottom:0;height:76px;background:#fff;border-top:1px solid var(--line);
+  display:flex;padding:0 8px 10px;z-index:10}
+nav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;font-size:11px;font-weight:700;color:#64748B}
+nav button[aria-current=page]{color:var(--ink)}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slot{flex:1;height:44px;border-radius:12px;font-size:13px;font-weight:700}
+.slot.on{background:var(--med);color:#fff;border:0}
+.slot.off{background:#fff;color:#46536E;border:1.5px dashed #B3C2EA}
+.slot.next{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--food)}
+.switch{width:56px;height:34px;border:0;border-radius:17px;padding:3px;display:flex;transition:all .2s;background:#CBD5E1;justify-content:flex-start}
+.switch.on{background:var(--food);justify-content:flex-end}
+.switch span{width:28px;height:28px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.check{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;border:2px solid #CBD5E1}
+.check.on{background:var(--ok);border:0}
+.backdrop{position:absolute;inset:0;background:rgba(11,31,91,.45);z-index:30}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;
+  z-index:31;padding:12px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.lbl{font-size:13px;font-weight:700}
+.opt{min-height:44px;border-radius:12px;font-size:13.5px;font-weight:600;padding:6px 10px;background:#fff;border:1.5px solid var(--line)}
+.opt.on{background:var(--medT);border:2px solid var(--med);color:#0B1F5B}
+.seg{flex:1;height:48px;border-radius:12px;font-size:13.5px;font-weight:700;background:#fff;border:1.5px solid var(--line)}
+.seg.on{background:var(--med);color:#fff;border:0}
+.seg.locked{background:#F8FAFC;color:#64748B;border:1.5px dashed #CBD5E1}
+.overlay{position:absolute;inset:0;background:#fff;z-index:40;display:flex;flex-direction:column;gap:14px;padding:28px 20px 24px;overflow-y:auto}
+.box{border-radius:14px;padding:10px 12px;min-height:58px;display:flex;flex-direction:column;justify-content:center;transition:all .3s}
+.box b{font-size:14px}
+.box small{font-size:12px;font-weight:600}
+.conn{width:2px;height:14px;margin:0 auto}
+.toast{position:absolute;left:16px;right:16px;bottom:92px;z-index:50;background:var(--ink);color:#fff;border-radius:14px;
+  padding:12px 16px;font-size:14px;font-weight:600}
+.tin{height:36px;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font-size:13.5px;font-weight:600;color:var(--ink);background:#fff}
+.site{display:block;text-align:center;font-size:13.5px;font-weight:700;color:#1B3CA8;padding:6px 0 2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+</head>
+<body>
+<div class="phone" id="app"></div>
+
+<script>
+(function(){
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const TH=360/14;
+const FORM={regular:'Regular tablet',er:'Extended-release',enteric:'Coated (enteric)',capsule:'Capsule',unsure:'Form not confirmed'};
+const FORMS=[['regular','Regular tablet'],['er','Extended-release'],['enteric','Coated (enteric)'],['capsule','Capsule'],['unsure','Not sure']];
+const PARTS=[['cup','Half-cup measure','Food path'],['crusher','Crusher box','Medicine path · wash separately'],
+  ['mixer','Mixing bin + funnel','Where food and medicine meet'],['bowl','Steel bowl','Lifts out of the rounded foot']];
+
+let S, timers=[], toastT=null, lastRot=null;
+const blankDraft=()=>({name:'',form:'',am:false,pm:true,mode:'whole',vet:false});
+function init(){
+  const wheel=[];for(let i=0;i<14;i++)wheel.push(i!==0);
+  return {screen:'welcome',found:false,tab:'today',phoneAway:false,cupsAm:1,cupsPm:1,timeAm:'07:30',timePm:'18:00',foodCups:15.5,
+    meds:[{name:'Joint tablet (Rx)',form:'regular',mode:'whole',am:true,pm:true}],
+    wheel,turns:1,last:null,log:[{slot:0,day:0,h:0,o:'finished',med:true,empty:false}],
+    dispensing:false,step:0,sheet:false,draft:blankDraft(),
+    cleaned:{cup:false,crusher:false,mixer:false,bowl:false},toast:'',synced:'5:48 PM'};
+}
+S=init();
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=c=>{const w=Math.floor(c);return (w?String(w):'')+((c%1)?'½':'')+(c<=1?' cup':' cups');};
+const slotName=i=>DAYS[Math.floor(i/2)]+' '+(i%2?'PM':'AM');
+const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+function set(p){Object.assign(S,p);render();}
+function flash(msg){set({toast:msg});clearTimeout(toastT);toastT=setTimeout(()=>set({toast:''}),2600);}
+const syncMsg=w=>S.phoneAway?w+'. It syncs to PetMed when your phone is back in range.':w+' and synced to PetMed.';
+/* the demo runs serving by serving: turns counts servings since Monday morning */
+const half=()=>S.turns%2;                       /* 0 = morning, 1 = evening */
+const dayIdx=()=>Math.floor(S.turns/2);
+const MEAL=h=>h?'Dinner':'Breakfast';
+const t12=(s,off)=>{let [h,m]=s.split(':').map(Number),t=((h*60+m+(off||0))%1440+1440)%1440;h=Math.floor(t/60);m=t%60;
+  return ((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM');};
+const timeOf=h=>t12(h?S.timePm:S.timeAm);
+const nowOf=h=>t12(h?S.timePm:S.timeAm,-8);
+const cupsOf=h=>h?S.cupsPm:S.cupsAm;
+const medsFor=h=>S.meds.filter(m=>h?m.pm:m.am);
+const curMeds=()=>medsFor(half());
+const dateStr=d=>new Date(2026,9,5+d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+const chipFor=o=>({finished:['Finished','ok'],partial:['Left some','warn'],missed:['Not eaten','bad']}[o]||['Served','ok']);
+const medList=a=>a.length?a.map(m=>m.name+(m.mode==='crush'?' (crushed)':' (whole)')).join(' + '):'No medication';
+const foodPct=()=>Math.max(0,Math.round(S.foodCups/24.9*100));
+
+function buildSteps(){
+  const h=half(),ms=curMeds(),hasMed=ms.length>0,slot=S.turns%14,loaded=S.wheel[slot],crush=ms.some(m=>m.mode==='crush'),
+    cups=cupsOf(h),n=cups/0.5,meal=MEAL(h),lc=meal.toLowerCase();
+  const st=[{key:'bin',title:'Food level checked',body:'The distance sensor reads the bin at '+foodPct()+'%, enough for this meal.'}];
+  if(hasMed)st.push({key:'wheel',title:'Medicine wheel turns',body:loaded
+    ?'The '+slotName(slot)+' section lines up with the open drop slot and its dose falls into the medicine path.'
+    :'The '+slotName(slot)+' section is empty, so '+lc+' goes out without medication and you get an alert.'});
+  st.push({key:'cup',title:meal+' measured',body:'The half-cup measure fills '+n+(n===1?' time':' times')+' for '+fmt(cups)+'.'});
+  if(hasMed&&loaded)st.push({key:'crusher',title:crush?'Tablet crushed':'Crusher bypassed',body:crush
+    ?'Crush mode is on because your vet confirmed this drug can be crushed.':'Default mode: the tablet stays whole.'});
+  st.push({key:'mixer',title:'Food and medicine meet',body:(hasMed&&loaded)
+    ?(crush?'The powder is stirred into the measured food.':'The whole tablet is folded into the measured food.')
+    :'The food passes straight through.'});
+  st.push({key:'bowl',title:'Served',body:'Everything drops through the food window into the bowl.'});
+  return st;
+}
+
+/* ---------------- actions ---------------- */
+const A={
+  startPair(){set({screen:'pair',found:false});later(()=>set({found:true}),1800);},
+  goWelcome(){set({screen:'welcome'});},
+  finishPair(){set({screen:'app',tab:'today'});},
+  tab(t){set({tab:t});},
+  serve(){
+    if(S.dispensing)return;
+    if(S.foodCups<cupsOf(half())){flash('Food bin is too low for this meal. Refill it on the Device tab.');return;}
+    const n=buildSteps().length;set({dispensing:true,step:0});
+    for(let k=1;k<=n;k++)later(()=>set({step:k}),k*1500);
+  },
+  outcome(o){
+    const h=half(),slot=S.turns%14,hasMed=curMeds().length>0,wheel=S.wheel.slice(),wasEmpty=hasMed&&!wheel[slot],meal=MEAL(h).toLowerCase();
+    if(hasMed)wheel[slot]=false;
+    const entry={slot,day:dayIdx(),h,o,med:hasMed&&!wasEmpty,empty:wasEmpty};
+    set({dispensing:false,step:0,wheel,turns:S.turns+1,foodCups:Math.max(0,S.foodCups-cupsOf(h)),
+      last:{o,slot:slotName(slot),empty:wasEmpty,med:entry.med,meal},log:S.log.concat([entry]).slice(-28),
+      synced:S.phoneAway?S.synced:'just now'});
+    flash({finished:'Logged: Bailey finished '+meal+'.',partial:'Logged: Bailey left some '+meal+'.',missed:'Logged: '+meal+' not eaten.'}[o]+' Skipped ahead to the next serving.');
+  },
+  cups(v){const [k,d]=v.split(':');const nv=Math.min(3,Math.max(.5,S[k]+Number(d)));const p={};p[k]=nv;
+    if(!S.phoneAway)p.synced='just now';set(p);flash(syncMsg('Portion saved'));},
+  slot(i){const w=S.wheel.slice();w[+i]=!w[+i];set({wheel:w});},
+  refill(){set({wheel:Array(14).fill(true)});flash('Wheel marked full: 14 of 14 loaded.');},
+  refillFood(){set({foodCups:24.9});flash('Food bin marked full.');},
+  away(){const a=!S.phoneAway;set(a?{phoneAway:true}:{phoneAway:false,synced:'just now'});
+    flash(a?'Phone away. PetMed keeps running the schedule.':'Phone back in range. Synced.');},
+  clean(k){const c=Object.assign({},S.cleaned);c[k]=!c[k];set({cleaned:c});},
+  restart(){timers.forEach(clearTimeout);timers=[];lastRot=null;S=init();render();},
+  openSheet(){set({sheet:true,draft:blankDraft()});},
+  closeSheet(){set({sheet:false});},
+  form(k){const p={form:k};if(k!=='regular'){p.mode='whole';p.vet=false;}draft(p);},
+  dAm(){draft({am:!S.draft.am});},
+  dPm(){draft({pm:!S.draft.pm});},
+  vet(){draft(S.draft.vet?{vet:false,mode:'whole'}:{vet:true});},
+  mode(m){if(m==='crush'&&!(S.draft.form==='regular'&&S.draft.vet))return;draft({mode:m});},
+  save(){
+    const d=S.draft;if(!d.name.trim()||!d.form||!(d.am||d.pm))return;
+    const ok=d.form==='regular'&&d.vet;
+    const med={name:d.name.trim(),form:d.form,mode:(d.mode==='crush'&&ok)?'crush':'whole',am:d.am,pm:d.pm};
+    const p={meds:S.meds.concat([med]),sheet:false,draft:blankDraft()};if(!S.phoneAway)p.synced='just now';
+    set(p);flash(syncMsg(med.name+' saved'));
+  }
+};
+function draft(p){S.draft=Object.assign({},S.draft,p);render();}
+
+/* ---------------- icons ---------------- */
+const IC={
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',
+  device:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',back:'<path d="M15 18l-6-6 6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  logo:'<path d="M4 14h16a8 8 0 0 1-16 0z"/><path d="M9 4h6a3 3 0 0 1 0 6H9a3 3 0 0 1 0-6z"/><path d="M12 4v6"/>'
+};
+const ic=(n,s,extra)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" ${extra||''}>${IC[n]}</svg>`;
+
+/* ---------------- views ---------------- */
+function vWelcome(){return `
+<div class="screen" style="gap:22px">
+  <div style="display:flex;align-items:center;gap:10px">
+    <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0B1F5B"/><path d="M15 8h10v7h7v10h-7v7H15v-7H8V15h7z" fill="#fff"/><g fill="#0B1F5B"><ellipse cx="20" cy="23.2" rx="3.6" ry="3"/><circle cx="15.6" cy="18.6" r="1.6"/><circle cx="18.4" cy="16.2" r="1.6"/><circle cx="21.6" cy="16.2" r="1.6"/><circle cx="24.4" cy="18.6" r="1.6"/></g></svg>
+    <span style="font-family:'DM Serif Display',Georgia,serif;font-size:23px">PetMed</span>
+  </div>
+  <div style="height:230px;border-radius:24px;background:var(--ground);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg viewBox="62 34 270 352" height="206" role="img" aria-label="The PetMed dispenser: a tall tower with a lift-off cap, a food window and a steel bowl in a rounded foot">
+        <ellipse cx="200" cy="376" rx="128" ry="12" fill="rgba(11,31,91,.10)"/>
+        <g stroke="#0B1F5B" stroke-width="2.5" stroke-linejoin="round"><path d="M232,120 L307,77 L307,317 L232,360 Z" fill="#DDE6FF"/><path d="M120,120 H232 V360 H120 Z" fill="#FFFFFF"/>
+          <path d="M232,88 L307,45 L307,77 L232,120 Z" fill="#BFD0FF"/><path d="M120,88 H232 V120 H120 Z" fill="#DDE6FF"/><path d="M120,88 L195,45 L307,45 L232,88 Z" fill="#EEF2FF"/></g>
+        <rect x="158" y="99" width="36" height="9" rx="4.5" fill="#0B1F5B"/>
+        <g stroke="#0B1F5B" stroke-width="1.5" opacity=".4" fill="none"><path d="M120,232 H232 L307,189"/><path d="M120,268 H232 L307,225"/></g>
+        <rect x="152" y="282" width="48" height="30" rx="7" fill="#0B1F5B"/><path d="M157,309 H195 L188,320 H150 Z" fill="#2A3F86"/>
+        <path d="M94.8,358.0 L95.2,355.8 L96.2,353.6 L97.9,351.5 L100.2,349.4 L103.2,347.5 L106.7,345.6 L110.8,343.9 L115.3,342.4 L120.4,341.0 L125.8,339.8 L131.6,338.8 L137.7,338.0 L143.9,337.4 L150.4,337.1 L156.8,337.0 L163.3,337.1 L169.7,337.4 L176.0,338.0 L182.1,338.8 L232.0,346.0 L232.0,360.0 L215.8,378.5 L213.5,380.5 L210.5,382.5 L207.0,384.3 L202.9,386.1 L198.3,387.6 L193.3,389.0 L187.8,390.2 L182.1,391.2 L176.0,392.0 L169.7,392.5 L163.3,392.9 L156.8,393.0 L150.4,392.9 L143.9,392.5 L137.7,392.0 L131.6,391.2 L125.8,390.2 L120.4,389.0 L115.3,387.6 L110.8,386.1 L106.7,384.3 L103.2,382.5 L100.2,380.5 L97.9,378.5 L96.2,376.4 L95.2,374.2 L94.8,372.0 Z" fill="#0B1F5B"/><path d="M94.8,358.0 L95.2,355.8 L96.2,353.6 L97.9,351.5 L100.2,349.4 L103.2,347.5 L106.7,345.6 L110.8,343.9 L115.3,342.4 L120.4,341.0 L125.8,339.8 L131.6,338.8 L137.7,338.0 L143.9,337.4 L150.4,337.1 L156.8,337.0 L163.3,337.1 L169.7,337.4 L176.0,338.0 L182.1,338.8 L232.0,346.0 L215.8,364.5 L213.5,366.5 L210.5,368.5 L207.0,370.3 L202.9,372.1 L198.3,373.6 L193.3,375.0 L187.8,376.2 L182.1,377.2 L176.0,378.0 L169.7,378.5 L163.3,378.9 L156.8,379.0 L150.4,378.9 L143.9,378.5 L137.7,378.0 L131.6,377.2 L125.8,376.2 L120.4,375.0 L115.3,373.6 L110.8,372.1 L106.7,370.3 L103.2,368.5 L100.2,366.5 L97.9,364.5 L96.2,362.4 L95.2,360.2 Z" fill="#16307A" stroke="#0B1F5B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M114.8,330.0 L115.1,328.6 L115.8,327.2 L116.9,325.8 L118.5,324.5 L120.5,323.2 L122.9,322.1 L125.6,321.0 L128.7,320.0 L132.2,319.1 L135.8,318.3 L139.8,317.7 L143.9,317.1 L148.1,316.8 L152.4,316.6 L156.8,316.5 L161.2,316.6 L165.6,316.8 L169.8,317.1 L173.9,317.7 L177.8,318.3 L181.5,319.1 L184.9,320.0 L188.1,321.0 L190.8,322.1 L193.2,323.2 L195.2,324.5 L196.8,325.8 L197.9,327.2 L198.6,328.6 L198.8,330.0 L198.6,331.4 L186.7,358.0 L186.2,359.1 L185.4,360.1 L184.2,361.1 L182.8,362.0 L181.1,362.9 L179.1,363.7 L176.9,364.4 L174.5,365.1 L171.8,365.6 L169.0,366.1 L166.1,366.5 L163.1,366.8 L160.0,366.9 L156.8,367.0 L153.7,366.9 L150.6,366.8 L147.6,366.5 L144.6,366.1 L141.8,365.6 L139.2,365.1 L136.8,364.4 L134.6,363.7 L132.6,362.9 L130.9,362.0 L129.4,361.1 L128.3,360.1 L127.5,359.1 L127.0,358.0 L115.1,331.4 Z" fill="#C9D1E3" stroke="#0B1F5B" stroke-width="2" stroke-linejoin="round"/><path d="M198.8,330.0 L198.6,331.4 L197.9,332.8 L196.8,334.2 L195.2,335.5 L193.2,336.7 L190.8,337.9 L188.1,339.0 L184.9,340.0 L181.5,340.9 L177.8,341.7 L173.9,342.3 L169.8,342.8 L165.6,343.2 L161.2,343.4 L156.8,343.5 L152.5,343.4 L148.1,343.2 L143.9,342.8 L139.8,342.3 L135.8,341.7 L132.2,340.9 L128.7,340.0 L125.6,339.0 L122.9,337.9 L120.5,336.7 L118.5,335.5 L116.9,334.2 L115.8,332.8 L115.1,331.4 L114.8,330.0 L115.1,328.6 L115.8,327.2 L116.9,325.8 L118.5,324.5 L120.5,323.2 L122.9,322.1 L125.6,321.0 L128.7,320.0 L132.2,319.1 L135.8,318.3 L139.8,317.7 L143.9,317.2 L148.1,316.8 L152.5,316.6 L156.8,316.5 L161.2,316.6 L165.6,316.8 L169.8,317.2 L173.9,317.7 L177.8,318.3 L181.5,319.1 L184.9,320.0 L188.1,321.0 L190.8,322.1 L193.2,323.2 L195.2,324.5 L196.8,325.8 L197.9,327.2 L198.6,328.6 Z" fill="#D9DFEC" stroke="#0B1F5B" stroke-width="2"/><path d="M192.8,333.0 L192.6,334.1 L192.1,335.2 L191.1,336.2 L189.7,337.3 L188.0,338.2 L186.0,339.2 L183.6,340.0 L180.9,340.8 L178.0,341.5 L174.8,342.1 L171.5,342.6 L168.0,343.0 L164.3,343.3 L160.6,343.4 L156.8,343.5 L153.1,343.4 L149.4,343.3 L145.7,343.0 L142.2,342.6 L138.8,342.1 L135.7,341.5 L132.8,340.8 L130.1,340.0 L127.7,339.2 L125.7,338.2 L124.0,337.3 L122.6,336.2 L121.6,335.2 L121.0,334.1 L120.8,333.0 L121.0,331.9 L121.6,330.8 L122.6,329.7 L124.0,328.7 L125.7,327.7 L127.7,326.8 L130.1,326.0 L132.8,325.2 L135.7,324.5 L138.8,323.9 L142.2,323.4 L145.7,323.0 L149.4,322.7 L153.1,322.6 L156.8,322.5 L160.6,322.6 L164.3,322.7 L168.0,323.0 L171.5,323.4 L174.8,323.9 L178.0,324.5 L180.9,325.2 L183.6,326.0 L186.0,326.8 L188.0,327.7 L189.7,328.7 L191.1,329.7 L192.1,330.8 L192.6,331.9 Z" fill="#7C89A8"/>
+        <g fill="#B9773E"><circle cx="144" cy="335" r="3.5"/><circle cx="157" cy="338" r="3.5"/><circle cx="170" cy="334" r="3.5"/></g><circle cx="151" cy="332" r="3" fill="#F2994A"/>
+      </svg>
+  </div>
+  <div>
+    <h1 style="font-size:38px;line-height:1.02">Meals. Meds. <span style="color:var(--med)">Managed.</span></h1>
+    <p class="muted" style="margin-top:10px;font-size:16px">Food and medicine, served together on schedule.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;font-size:14.5px">
+    <div style="display:flex;gap:12px;align-items:center"><span class="dot" style="width:10px;height:10px;border-radius:5px;background:var(--food)"></span>Measured meals from a half-cup measure</div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="dot" style="width:10px;height:10px;border-radius:5px;background:var(--med)"></span>Each dose from a 7-day, 14-section medicine wheel</div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="dot" style="width:10px;height:10px;border-radius:5px;background:var(--ink)"></span>Runs on its own clock, even with your phone away</div>
+  </div>
+  <button class="btn" data-a="startPair" style="margin-top:auto;height:54px;font-size:16px;flex:none">Pair your PetMed</button>
+</div>`;}
+
+function vPair(){return `
+<div class="screen" style="gap:18px;padding-top:28px">
+  <button data-a="goWelcome" aria-label="Back" style="width:44px;height:44px;border:0;border-radius:12px;background:var(--ground);display:flex;align-items:center;justify-content:center">${ic('back',20)}</button>
+  <h1 style="font-size:28px;margin-top:8px">Pair your PetMed</h1>
+  <p class="muted">Keep your phone near the device. PetMed connects over Bluetooth.</p>
+  ${!S.found?`
+  <div style="border-radius:20px;background:var(--ground);padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div style="width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--ink);animation:spin .9s linear infinite"></div>
+    <div style="font-weight:700">Looking for PetMed nearby…</div>
+  </div>`:`
+  <div style="border-radius:20px;background:var(--ground);padding:20px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="width:44px;height:44px;border-radius:12px;background:var(--okT);color:var(--ok);display:flex;align-items:center;justify-content:center">${ic('check',22,'style="stroke-width:2.4"')}</div>
+      <div><div style="font-weight:700">PetMed-7F2A</div><div class="muted" style="font-size:13px">Found · Kitchen</div></div>
+    </div>
+    <p style="font-size:14px;color:#334155">Your schedule lives on the device. The app edits it; PetMed runs it, even when your phone is off or out of range.</p>
+  </div>`}
+  <button class="btn" data-a="finishPair" ${S.found?'':'disabled'} style="margin-top:auto;height:54px;font-size:16px">Continue</button>
+</div>`;}
+
+function weekCard(){
+  const wk=Math.floor(dayIdx()/7),next=S.turns%14,COL={finished:'#166534',partial:'#D97706',missed:'#B91C1C'};
+  const week=S.log.filter(e=>Math.floor(e.day/7)===wk),ent=i=>week.find(e=>e.slot===i);
+  const cell=i=>{const e=ent(i),lab=slotName(i)+': '+(e?chipFor(e.o)[0]+(e.empty?', no medication, section was empty':''):(i===next?'next serving':'upcoming'));
+    return `<span role="img" aria-label="${lab}" style="height:22px;border-radius:6px;${e?'background:'+COL[e.o]:(i===next?'background:#fff;box-shadow:inset 0 0 0 2px var(--food)':'background:var(--soft)')}"></span>`;};
+  const due=week.filter(e=>e.med||e.empty).length,taken=week.filter(e=>e.med&&e.o==='finished').length;
+  const key=(c,t)=>`<span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:${c}"></span>${t}</span>`;
+  return `
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font-weight:700">This week</div>
+      <div class="muted" style="font-size:12.5px;font-weight:600">${due?taken+' of '+due+' doses fully taken':'No doses due yet'}</div></div>
+    <div style="display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));gap:5px;align-items:center;font-size:11px;font-weight:700;color:var(--muted)">
+      <span></span>${DAYS.map(d=>`<span style="text-align:center" aria-hidden="true">${d[0]}</span>`).join('')}
+      <span>AM</span>${DAYS.map((d,i)=>cell(i*2)).join('')}
+      <span>PM</span>${DAYS.map((d,i)=>cell(i*2+1)).join('')}
+    </div>
+    <div class="muted" style="display:flex;gap:12px;font-size:11.5px;flex-wrap:wrap">${key('#166534','Finished')}${key('#D97706','Left some')}${key('#B91C1C','Not eaten')}</div>
+  </div>`;}
+
+function vToday(){
+  const h=half(),d=dayIdx(),ms=curMeds(),loaded=S.wheel.filter(Boolean).length,meal=MEAL(h),lc=meal.toLowerCase();
+  const next={label:h?'Tonight':'This morning',when:timeOf(h),what:meal+' · '+fmt(cupsOf(h)),meds:medList(ms)};
+  const noFood=S.foodCups<cupsOf(h),pct=foodPct(),days=Math.floor(S.foodCups/(S.cupsAm+S.cupsPm)),L=S.last;
+  let notes='';
+  if(L&&L.empty)notes+=`<div class="note n-bad">The ${L.slot} section was empty, so ${L.meal} went out without medication. Refill the wheel.</div>`;
+  else if(L&&L.med&&L.o==='partial')notes+=`<div class="note n-warn">Partial dose logged at ${L.meal}. Don’t add another tablet unless your vet tells you to.</div>`;
+  else if(L&&L.med&&L.o==='missed')notes+=`<div class="note n-bad">Dose likely missed at ${L.meal}. Call your vet before giving another tablet.</div>`;
+  if(noFood)notes+=`<div class="note n-bad"><b>Food bin is too low</b> for ${lc}. Refill it on the Device tab.</div>`;
+  else if(pct<=20)notes+=`<div class="note n-warn"><b>Food is running low.</b> About ${days} day${days===1?'':'s'} left at current portions.</div>`;
+  if(S.meds.length&&loaded<=3)notes+=`<div class="note n-warn"><b>Medicine wheel is running low.</b> ${loaded} of 14 sections loaded. Refill it on the Wheel tab.</div>`;
+  const row=hh=>{const e=S.log.find(x=>x.day===d&&x.h===hh),mm=medsFor(hh);
+    const chip=e?chipFor(e.o):(hh===h?(S.phoneAway?['On device','idle']:['Upcoming','idle']):['Later','idle']);
+    return `<div class="row"><div style="width:64px;font-weight:700;font-size:14px">${timeOf(hh)}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14.5px">${MEAL(hh)} · ${fmt(cupsOf(hh))}</div>
+        <div class="muted" style="font-size:12.5px">${esc(e&&e.empty?'No medication · section was empty':(mm.length?mm.map(m=>m.name+' · '+(m.mode==='crush'?'crushed':'whole')).join(', '):'No medication'))}</div></div>
+      <span class="chip c-${chip[1]}">${chip[0]}</span></div>`;};
+  return `
+<div class="pad">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <div><div class="muted" style="font-size:13px;font-weight:600">${dateStr(d)} · ${nowOf(h)}</div><h1 style="margin-top:2px">${h?'Good evening':'Good morning'}</h1></div>
+    ${S.phoneAway
+      ?`<div class="chip c-warn" style="display:flex;align-items:center;gap:6px;padding:6px 10px"><span class="dot" style="background:#D97706"></span>Phone away</div>`
+      :`<div class="chip c-ok" style="display:flex;align-items:center;gap:6px;padding:6px 10px"><span class="dot" style="background:#16A34A"></span>Connected</div>`}
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:44px;height:44px;border-radius:22px;background:var(--foodT);color:#92400E;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center">B</div>
+    <div><div style="font-weight:700">Bailey</div><div class="muted" style="font-size:13px">Beagle · 12.4 kg</div></div>
+  </div>
+  ${S.phoneAway?`<div class="note n-warn"><b>Phone away.</b> PetMed still serves ${lc} at ${timeOf(h)} from the schedule stored on the device.</div>`:''}
+  <div style="border-radius:22px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(11,31,91,.06)">
+    <div class="cap">Next serving · ${next.label}</div>
+    <div style="font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1">${next.when}</div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-size:14.5px">
+      <div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:var(--food)"></span>${esc(next.what)}</div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:var(--med)"></span>${esc(next.meds)}</div>
+    </div>
+    <button class="btn" data-a="serve" ${noFood?'disabled':''} style="margin-top:4px">${S.phoneAway?'Skip ahead to '+timeOf(h):'Serve '+lc+' now'}</button>
+    <div class="muted" style="font-size:12.5px;text-align:center">${S.phoneAway?'Demo: watch PetMed run on its own schedule.':'Or let PetMed serve it on time at '+timeOf(h)+'.'}</div>
+  </div>
+  ${notes}
+  <div class="cap" style="margin-top:4px">Today</div>
+  <div class="list">${row(0)}${row(1)}</div>
+  ${weekCard()}
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <button class="mini" data-a="tab" data-v="device">
+      <span style="font-size:12px;font-weight:700;color:#92400E">FOOD BIN</span>
+      <span style="font-size:24px;font-weight:800">${pct}%</span>
+      <span class="bar" style="background:var(--foodT)"><span style="width:${pct}%;background:var(--food)"></span></span>
+      <span class="muted" style="font-size:12px">About ${days} day${days===1?'':'s'} left</span>
+    </button>
+    <button class="mini" data-a="tab" data-v="wheel">
+      <span style="font-size:12px;font-weight:700;color:#1B3CA8">MEDICINE WHEEL</span>
+      <span style="font-size:24px;font-weight:800">${loaded}/14</span>
+      <span class="bar" style="background:var(--medT)"><span style="width:${Math.round(loaded/14*100)}%;background:var(--med)"></span></span>
+      <span class="muted" style="font-size:12px">Next: ${slotName(S.turns%14)}</span>
+    </button>
+  </div>
+</div>`;}
+
+function syncLine(){return S.phoneAway?'Schedule stored on PetMed · changes sync when your phone is back':'Schedule stored on PetMed · synced '+S.synced;}
+
+function vPlan(){
+  const meal=(name,tk,k)=>`
+    <div class="row"><div style="flex:1"><div style="font-weight:700">${name}</div><input class="tin" type="time" data-k="${tk}" value="${S[tk]}" aria-label="${name} time"></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="sq" data-a="cups" data-v="${k}:-0.5" aria-label="Less ${name.toLowerCase()}" ${S[k]<=.5?'disabled':''}>−</button>
+        <div style="width:76px;text-align:center;font-weight:700;font-size:14px">${fmt(S[k])}</div>
+        <button class="sq" data-a="cups" data-v="${k}:0.5" aria-label="More ${name.toLowerCase()}" ${S[k]>=3?'disabled':''}>+</button>
+      </div></div>`;
+  return `
+<div class="pad">
+  <div><h1>Plan</h1><p class="muted" style="margin-top:4px;font-size:14px">What PetMed serves Bailey every day.</p></div>
+  <div class="cap" style="color:#92400E">Meals</div>
+  <div class="list">${meal('Breakfast','timeAm','cupsAm')}${meal('Dinner','timePm','cupsPm')}</div>
+  <div class="cap" style="color:#1B3CA8;margin-top:4px">Medication</div>
+  <div class="list">${S.meds.map(m=>`
+    <div class="row"><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(m.name)}</div>
+      <div class="muted" style="font-size:13px">${m.am&&m.pm?'Morning &amp; evening':(m.am?'Morning':'Evening')} · ${FORM[m.form]||''}</div></div>
+      <span class="chip" style="${m.mode==='crush'?'background:var(--med);color:#fff':'background:var(--medT);color:#1B3CA8'}">${m.mode==='crush'?'Crushed · vet OK':'Given whole'}</span></div>`).join('')}
+  </div>
+  <button class="btn-out" data-a="openSheet">+ Add medication</button>
+  <div class="muted" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:4px 2px">${ic('device',18,'style="flex:none;margin-top:1px"')}<span>${syncLine()}</span></div>
+</div>`;}
+
+function vWheel(){
+  const C=150,R=124,r=62,next=S.turns%14,loaded=S.wheel.filter(Boolean).length;
+  const pt=(rad,deg)=>{const a=deg*Math.PI/180;return [(C+rad*Math.cos(a)).toFixed(2),(C+rad*Math.sin(a)).toFixed(2)];};
+  let segs='',labels='';
+  for(let i=0;i<14;i++){
+    const mid=i*TH-90,a0=mid-TH/2+.9,a1=mid+TH/2-.9,o0=pt(R,a0),o1=pt(R,a1),i1=pt(r,a1),i0=pt(r,a0),t=pt(93,mid),l=S.wheel[i];
+    segs+=`<path d="M${o0.join(' ')} A${R} ${R} 0 0 1 ${o1.join(' ')} L${i1.join(' ')} A${r} ${r} 0 0 0 ${i0.join(' ')} Z"
+      fill="${l?(i%2?'#1B3CA8':'#3560DC'):'#FFFFFF'}" stroke="${i===next?'#B45309':'#C5CFE6'}" stroke-width="${i===next?3:1}"/>
+      <text x="${t[0]}" y="${t[1]}" fill="${l?'#FFFFFF':'#5A6785'}" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="middle">${i%2?'PM':'AM'}</text>`;
+  }
+  for(let d=0;d<7;d++){const p=pt(140,(2*d+.5)*TH-90);
+    labels+=`<text x="${p[0]}" y="${p[1]}" fill="#0B1F5B" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="middle">${DAYS[d]}</text>`;}
+  const slot=i=>`<button class="slot ${S.wheel[i]?'on':'off'} ${i===next?'next':''}" data-a="slot" data-v="${i}"
+      aria-label="${slotName(i)}: ${S.wheel[i]?'loaded':'empty'}${i===next?', next to drop':''}. Tap to toggle.">${i%2?'PM':'AM'} · ${S.wheel[i]?'Loaded':'Empty'}</button>`;
+  return `
+<div class="pad">
+  <div><h1>Medicine wheel</h1><p class="muted" style="margin-top:4px;font-size:14px">14 sections: morning and evening for 7 days. One section drops per serving.</p></div>
+  <div style="border-radius:22px;background:#fff;padding:18px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px">
+    <svg width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Medicine wheel, ${loaded} of 14 sections loaded, next ${slotName(next)}">
+      <circle cx="150" cy="150" r="132" fill="#F3F6FF"/>
+      <g id="wheelg" data-rot="${(-S.turns*TH).toFixed(3)}" style="transform-origin:150px 150px;transition:transform .9s cubic-bezier(.3,.7,.2,1)">${segs}${labels}</g>
+      <circle cx="150" cy="150" r="54" fill="#fff"/>
+      <text x="150" y="136" fill="#46536E" font-size="10" font-weight="700" letter-spacing="1" text-anchor="middle">NEXT</text>
+      <text x="150" y="160" fill="#0B1F5B" font-size="18" font-weight="800" text-anchor="middle">${slotName(next)}</text>
+      <path d="M141 1 L159 1 L150 16 Z" fill="#B45309"/>
+    </svg>
+    <div class="muted" style="display:flex;gap:16px;font-size:12px;flex-wrap:wrap;justify-content:center;padding:0 12px">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:var(--med)"></span>Loaded</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#fff;border:1px solid #B3C2EA"></span>Empty</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid var(--food)"></span>Drop slot</span>
+    </div>
+  </div>
+  <div style="border-radius:20px;background:#fff;padding:8px 14px">
+    ${DAYS.map((d,di)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0"><div style="width:40px;font-weight:700;font-size:14px">${d}</div>${slot(di*2)}${slot(di*2+1)}</div>`).join('')}
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div style="font-weight:700">Refilling</div>
+    <div style="font-size:13.5px;color:#334155">Open the top lid, lift the wheel out, put one dose in each section and set it back. No pods or cartridges to buy: the wheel is reusable.</div>
+    <button class="btn" data-a="refill" style="height:48px;background:var(--med)">I refilled the wheel</button>
+  </div>
+</div>`;}
+
+function vDevice(){
+  const pct=foodPct(),days=Math.floor(S.foodCups/(S.cupsAm+S.cupsPm));
+  const cups=String(Math.round(S.foodCups*2)/2).replace('.5','½');
+  return `
+<div class="pad">
+  <h1>Device</h1>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center">${ic('device',22)}</div>
+      <div style="flex:1"><div style="font-weight:700">PetMed-7F2A · Kitchen</div><div class="muted" style="font-size:13px">${syncLine()}</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;border-top:1px solid var(--soft);padding-top:14px">
+      <div style="flex:1"><div style="font-weight:600;font-size:14.5px">Simulate phone away</div><div class="muted" style="font-size:12.5px">Demo: PetMed keeps its own clock and schedule.</div></div>
+      <button class="switch ${S.phoneAway?'on':''}" data-a="away" aria-pressed="${S.phoneAway}" aria-label="Simulate phone away"><span></span></button>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-weight:700">Food bin</div><div style="font-weight:800;color:#92400E">${pct}%</div></div>
+    <span class="bar" style="height:10px;border-radius:5px;background:var(--foodT)"><span style="width:${pct}%;background:var(--food)"></span></span>
+    <div class="muted" style="font-size:13px">About ${cups} cups left, roughly ${days} days at current portions. Read by the distance sensor at the top of the bin.</div>
+    <button class="btn" data-a="refillFood" style="height:46px;background:var(--food)">I refilled the food bin</button>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-weight:700">Cleaning</div>
+    <div class="muted" style="font-size:13px;margin-bottom:4px">Open the handle and detach these parts so no food or medicine residue carries into the next dose.</div>
+    ${PARTS.map(([k,n,note])=>`
+      <button data-a="clean" data-v="${k}" aria-pressed="${S.cleaned[k]}" style="display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:transparent;padding:4px 0;text-align:left">
+        <span class="check ${S.cleaned[k]?'on':''}">${S.cleaned[k]?ic('check',14,'style="stroke:#fff;stroke-width:3.2"'):''}</span>
+        <span style="flex:1"><span style="display:block;font-weight:600;font-size:14.5px">${n}</span><span class="muted" style="display:block;font-size:12.5px">${note}</span></span>
+      </button>`).join('')}
+  </div>
+  <div class="card" style="font-size:13.5px;color:#334155"><b style="color:var(--ink)">No subscription.</b> Reusable medicine wheel, no refill pods or cartridges.</div>
+  <button data-a="restart" style="height:48px;border:1.5px solid var(--line);border-radius:14px;background:transparent;color:#334155;font-size:14px;font-weight:700">Restart demo</button>
+  <a class="site" href="https://myctony.github.io/petmed-website/">About PetMed: visit the website</a>
+</div>`;}
+
+function vNav(){
+  const b=(t,icon,label)=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}>${ic(icon,22)}${label}</button>`;
+  return `<nav aria-label="Main">${b('today','home','Today')}${b('plan','list','Plan')}${b('wheel','wheel','Wheel')}${b('device','device','Device')}</nav>`;
+}
+
+function vSheet(){
+  const d=S.draft,canCrush=d.form==='regular'&&d.vet,canSave=!!(d.name.trim()&&d.form&&(d.am||d.pm));
+  const LOCK={'':'Pick the form first. PetMed gives every drug whole unless your vet says otherwise.',
+    regular:d.vet?'Crush mode is available. You can still give it whole.':'Crushing unlocks only after your vet confirms this drug can be crushed.',
+    er:'Extended-release tablets can release the whole dose at once when crushed. Whole only.',
+    enteric:'The coating protects the stomach or the drug itself. Whole only.',
+    capsule:'Capsules are always given whole.',unsure:'Until the form is confirmed, PetMed gives it whole.'};
+  return `
+<div class="backdrop" data-a="closeSheet"></div>
+<div class="sheet" role="dialog" aria-label="Add medication">
+  <div style="width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <h2 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px">Add medication</h2>
+    <button data-a="closeSheet" aria-label="Close" style="width:44px;height:44px;border:0;border-radius:12px;background:var(--ground);display:flex;align-items:center;justify-content:center">${ic('x',18,'style="stroke-width:2.4"')}</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <label class="lbl" for="pm-med-name">Name</label>
+    <input id="pm-med-name" type="text" value="${esc(d.name)}" placeholder="e.g. Thyroid tablet" autocomplete="off"
+      style="height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font-size:15px;color:var(--ink)">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="lbl">What form is it?</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      ${FORMS.map(([k,l])=>`<button class="opt ${d.form===k?'on':''}" data-a="form" data-v="${k}" aria-pressed="${d.form===k}">${l}</button>`).join('')}
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="lbl">When</div>
+    <div style="display:flex;gap:8px">
+      <button class="seg ${d.am?'on':''}" data-a="dAm" aria-pressed="${d.am}">Morning · ${timeOf(0)}</button>
+      <button class="seg ${d.pm?'on':''}" data-a="dPm" aria-pressed="${d.pm}">Evening · ${timeOf(1)}</button>
+    </div>
+  </div>
+  ${d.form==='regular'?`
+  <label style="display:flex;gap:12px;align-items:flex-start;border-radius:14px;background:var(--ground);padding:14px;font-size:14px;cursor:pointer">
+    <input type="checkbox" data-a="vet" ${d.vet?'checked':''} style="width:20px;height:20px;margin:1px 0 0;accent-color:#2350D8;flex:none">
+    <span>My vet confirmed this drug can be crushed.</span>
+  </label>`:''}
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="lbl">How PetMed gives it</div>
+    <div style="display:flex;gap:8px">
+      <button class="seg ${d.mode!=='crush'?'on':''}" data-a="mode" data-v="whole" aria-pressed="${d.mode!=='crush'}">Whole in food</button>
+      <button class="seg ${!canCrush?'locked':(d.mode==='crush'?'on':'')}" data-a="mode" data-v="crush" ${canCrush?'':'disabled'} aria-pressed="${d.mode==='crush'}">${canCrush?'Crush &amp; mix':'Crush · locked'}</button>
+    </div>
+    <div style="border-radius:12px;padding:10px 12px;font-size:13px;${canCrush?'background:var(--medT);color:#0B1F5B':'background:var(--ground);color:#334155'}">${LOCK[d.form]||LOCK['']}</div>
+    <div class="muted" style="font-size:12px">Some drugs are unsafe for people to handle as dust, such as chemotherapy drugs and immunosuppressants. Ask your vet before turning on crushing.</div>
+  </div>
+  <button class="btn" id="pm-save" data-a="save" ${canSave?'':'disabled'} style="height:52px;flex:none">Save to PetMed</button>
+</div>`;}
+
+function vDispense(){
+  const steps=buildSteps(),N=steps.length,crush=curMeds().some(m=>m.mode==='crush'),h=half(),meal=MEAL(h);
+  const COL={wheel:['#2350D8','#E4EBFF'],crusher:['#2350D8','#E4EBFF'],bin:['#B45309','#FEF3E7'],cup:['#B45309','#FEF3E7'],mixer:['#0B1F5B','#EEF1F5'],bowl:['#0B1F5B','#EEF1F5']};
+  const box=(key,name)=>{
+    const idx=steps.findIndex(s=>s.key===key),c=COL[key];
+    let st='idle';if(idx===-1)st='skip';else if(idx<S.step||S.step>=N)st='done';else if(idx===S.step)st='active';
+    const style={idle:'border:1.5px solid #E2E6EB;background:#fff;color:#46536E',
+      active:`border:2px solid ${c[0]};background:${c[1]};color:#0B1F5B;box-shadow:0 0 0 4px ${c[1]}`,
+      done:`border:1.5px solid ${c[0]};background:#fff;color:#0B1F5B`,skip:'border:1.5px dashed #E2E6EB;background:#F8FAFC;color:#64748B'}[st];
+    const sub={idle:'color:#64748B',active:`color:${c[0]};animation:pulse 1s ease-in-out infinite`,done:'color:#166534',skip:'color:#64748B'}[st];
+    const lab={idle:'Waiting',active:'Working…',done:'Done',skip:'Not used this meal'}[st];
+    return `<div class="box" style="${style}"><b>${name}</b><small style="${sub}">${lab}</small></div>`;
+  };
+  const cur=steps[Math.min(S.step,N-1)],num=Math.min(S.step+1,N);
+  return `
+<div class="overlay">
+  <div>
+    <div class="muted" style="font-size:12.5px;font-weight:700">${S.phoneAway?timeOf(h)+' · Running from PetMed’s own schedule (phone away)':nowOf(h)+' · Started from your phone'}</div>
+    <h2 style="margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-.6px">Serving ${meal.toLowerCase()}</h2>
+    <div class="muted" style="font-size:13px;margin-top:4px">Medicine stays in its own path until the mixing chamber.</div>
+  </div>
+  <div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:#1B3CA8;padding-bottom:6px">MEDICINE PATH</div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:#92400E;padding-bottom:6px">FOOD PATH</div>
+      ${box('wheel','Medicine wheel')}${box('bin','Food bin')}
+      <div class="conn" style="background:#B3C2EA"></div><div class="conn" style="background:#F0C9A0"></div>
+      ${box('crusher',crush?'Crusher':'Crusher (bypassed)')}${box('cup','Half-cup measure')}
+      <div class="conn" style="background:#B3C2EA"></div><div class="conn" style="background:#F0C9A0"></div>
+    </div>
+    ${box('mixer','Mixing chamber')}<div class="conn" style="background:#CBD5E1"></div>${box('bowl','Bowl')}
+  </div>
+  ${S.step<N?`
+  <div style="border-radius:18px;background:var(--ground);padding:16px;display:flex;flex-direction:column;gap:8px">
+    <span class="bar" style="background:var(--line)"><span style="width:${Math.round(num/N*100)}%;background:var(--ink)"></span></span>
+    <div class="muted" style="font-size:12px;font-weight:700">Step ${num} of ${N}</div>
+    <div style="font-size:17px;font-weight:800">${cur.title}</div>
+    <div style="font-size:13.5px;color:#334155">${cur.body}</div>
+  </div>`:`
+  <div style="border-radius:18px;background:var(--ground);padding:16px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:17px;font-weight:800">${meal} is in the bowl. Did Bailey finish it?</div>
+    <div style="font-size:13px;color:#334155">Your answer is logged with this serving.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <button data-a="outcome" data-v="finished" style="height:48px;border:0;border-radius:12px;background:var(--ok);color:#fff;font-size:13.5px;font-weight:700">Finished</button>
+      <button data-a="outcome" data-v="partial" style="height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;font-weight:700">Left some</button>
+      <button data-a="outcome" data-v="missed" style="height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;font-weight:700">Didn't eat</button>
+    </div>
+  </div>`}
+</div>`;}
+
+/* ---------------- render ---------------- */
+const root=document.getElementById('app');
+function render(){
+  const oldC=root.querySelector('.content'),oldScroll=oldC?oldC.scrollTop:0,oldTab=root.dataset.tab;
+  const oldSheet=root.querySelector('.sheet'),sheetScroll=oldSheet?oldSheet.scrollTop:0;
+  const focusName=document.activeElement&&document.activeElement.id==='pm-med-name';
+  const caret=focusName?document.activeElement.selectionStart:0;
+  let h='';
+  if(S.screen==='welcome')h=vWelcome();
+  else if(S.screen==='pair')h=vPair();
+  else{
+    const tabs={today:vToday,plan:vPlan,wheel:vWheel,device:vDevice};
+    h=`<div class="content">${tabs[S.tab]()}</div>${vNav()}`;
+    if(S.sheet)h+=vSheet();
+    if(S.dispensing)h+=vDispense();
+  }
+  if(S.toast)h+=`<div class="toast" role="status">${esc(S.toast)}</div>`;
+  root.innerHTML=h;
+  root.dataset.tab=S.tab;
+  const c=root.querySelector('.content');if(c&&oldTab===S.tab)c.scrollTop=oldScroll;
+  const sh=root.querySelector('.sheet');if(sh)sh.scrollTop=sheetScroll;
+  if(focusName){const inp=document.getElementById('pm-med-name');if(inp){inp.focus();inp.setSelectionRange(caret,caret);}}
+  const g=document.getElementById('wheelg');
+  if(g){const target=parseFloat(g.dataset.rot);
+    if(lastRot!==null&&lastRot!==target){g.style.transition='none';g.style.transform=`rotate(${lastRot}deg)`;
+      g.getBoundingClientRect();g.style.transition='';}
+    requestAnimationFrame(()=>{g.style.transform=`rotate(${target}deg)`;});lastRot=target;}
+}
+root.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
+  const fn=A[el.dataset.a];if(fn)fn(el.dataset.v);
+});
+root.addEventListener('input',e=>{
+  if(e.target.id!=='pm-med-name')return;
+  S.draft=Object.assign({},S.draft,{name:e.target.value});
+  const d=S.draft,b=document.getElementById('pm-save');
+  if(b)b.disabled=!(d.name.trim()&&d.form&&(d.am||d.pm));
+});
+root.addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k||!e.target.value)return;
+  const p={};p[k]=e.target.value;if(!S.phoneAway)p.synced='just now';set(p);
+  flash(syncMsg((k==='timeAm'?'Breakfast':'Dinner')+' time saved'));
+});
+render();
+})();
+</script>
+</body>
+</html>

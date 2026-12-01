@@ -8,6 +8,17 @@ Product website for **PetMed**, Team A3T2's automatic meal + medication dispense
 
 It's a single static page with no build step. To run it locally, download or clone the repo and open `index.html` in any browser.
 
+## Companion app demo
+
+**Live:** https://myctony.github.io/petmed-website/app/ (source: `app/index.html`, one file, no build step).
+
+A clickable phone demo of the PetMed app. It is a simulation: nothing connects to a real device. You can pair, serve each meal, and step through the whole week.
+
+- **Today**: next serving, today's two meals, a "This week" grid of every dose and how it went, plus low-food and low-wheel alerts
+- **Plan**: meal times and portions, medications, and the vet-gated crush setting
+- **Wheel**: the 14-section medicine wheel; mark sections loaded or empty, or refill
+- **Device**: phone-away simulation, food level and refill, cleaning checklist
+
 ## What's on the page
 
 | Section | What it shows |
