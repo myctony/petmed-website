@@ -32,7 +32,7 @@ A clickable phone demo of the PetMed app. It is a simulation: nothing connects t
 | Compare | PetMed vs. pill pockets, handheld pill dispenser, timed auto-feeder |
 | Specs | Labelled drawing of the prototype (lift-off cap, medicine wheel, food window, bowl in a rounded foot) with its dimensions |
 | Pricing | $270 one-time, no subscription (matches the team deck) |
-| FAQ | Six common questions |
+| FAQ | Five common questions |
 
 ## Scroll effects
 
