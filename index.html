@@ -371,7 +371,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="orbit" aria-hidden="true"></div>
     <div class="blob" aria-hidden="true" id="blob"></div>
     <div class="chip chip-a" aria-hidden="true"><i class="dot"></i><div>Evening dose<small>Served at 6:00 PM</small></div></div>
-    <div class="chip chip-b" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Pill stayed whole<small>Treat pocket mode</small></div></div>
+    <div class="chip chip-b" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2350D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div>Pill stayed whole<small>Mixed into dry food</small></div></div>
     <div class="device" id="device">
       <div class="floaty">
         <svg viewBox="0 0 320 600" width="100%" role="img" aria-label="Illustration of the PetMed dispenser: a medicine wheel on top drops a pill down a chute while food falls into the bowl below">
@@ -497,7 +497,7 @@ html.lenis,html.lenis body{height:auto}
       <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
         <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F2994A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
         <h3>Prepared the way your vet says</h3>
-        <p>By default the pill stays whole and goes into a treat pocket. Crushing it into the meal is a mode you turn on per medication, only after your vet confirms that pill is safe to crush.</p>
+        <p>By default the pill stays whole and is mixed into your pet’s dry-food meal. Crushing it into the food is a mode you turn on per medication, only after your vet confirms that pill is safe to crush.</p>
       </div>
       <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
         <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F2994A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><circle cx="9" cy="6" r="1.3"/><circle cx="13" cy="4.5" r="1.3"/><circle cx="15.5" cy="7.5" r="1.3"/></svg>
@@ -548,7 +548,7 @@ html.lenis,html.lenis body{height:auto}
     <h2 class="h2">Built around the dose.</h2>
   </div>
   <div class="grid3 ftrack" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-    <article class="card reveal"><span class="tag warm">Taste</span><h3>Pills hidden in food</h3><p>Each dose arrives inside something your pet wants, like a peanut-butter or pumpkin pocket, so it gets eaten instead of spat out.</p></article>
+    <article class="card reveal"><span class="tag warm">Taste</span><h3>Pills hidden in food</h3><p>Each dose is mixed into your pet’s regular dry food, so it gets eaten with the meal instead of spat out.</p></article>
     <article class="card reveal" style="--d:.08s"><span class="tag">Separation</span><h3>Medicine on its own path</h3><p>Pills never enter the food bin. They travel their own route from the wheel and meet the meal only at the end.</p></article>
     <article class="card reveal" style="--d:.16s"><span class="tag">Meals</span><h3>Measured meals, every day</h3><p>A portion stage measures each meal before it reaches the bowl, so it's useful on healthy days too, not only when a prescription arrives.</p></article>
     <article class="card reveal"><span class="tag">Sensing</span><h3>Knows when food runs low</h3><p>A distance sensor at the top of the food bin tracks the level, so a refill is a reminder, not a surprise.</p></article>
@@ -900,7 +900,7 @@ html.lenis,html.lenis body{height:auto}
   /* comparison table */
   var rows = [
     ['Hides the taste of the pill', [1,0,0,1]],
-    ['Gives the dose on schedule without you', [0,0,0,1]],
+    ['Gives the dose on schedule without you', [0,0,1,1]],
     ['Serves measured meals', [0,0,1,1]],
     ['Keeps going while you are away', [0,0,1,1]],
     ['No ongoing purchases', [0,1,1,1]]
@@ -914,9 +914,9 @@ html.lenis,html.lenis body{height:auto}
   /* faq */
   var faqs = [
     ['Does my pet need to be on medication to use PetMed?', 'No. PetMed serves measured meals on schedule every day. The medicine wheel is ready for the weeks your pet needs it, from a short course of antibiotics to a long-term prescription.'],
-    ['Will it crush every pill?', 'No. Pills stay whole by default and go into a treat pocket. Crushing is a mode you turn on for one medication at a time, after your vet confirms that drug is safe to crush. Extended-release and coated tablets should never be crushed.'],
+    ['Will it crush every pill?', 'No. Pills stay whole by default and are mixed into the dry-food meal. Crushing is a mode you turn on for one medication at a time, after your vet confirms that drug is safe to crush. Extended-release and coated tablets should never be crushed.'],
     ['What happens if my phone is off?', 'Nothing changes. The app only sends the schedule to PetMed over Bluetooth. The schedule is stored on the device, which runs it on its own.'],
-    ['Is there a subscription or refill cartridge?', 'No. PetMed is a one-time purchase. The medicine wheel is reusable, and you fill it with your pet’s own prescription and the food bin with their usual food.'],
+    ['Is there a subscription or refill cartridge?', 'No. PetMed is a one-time purchase. The medicine wheel is reusable, and you fill it with your pet’s own prescription and the food bin with their usual dry food.'],
     ['How do I clean it?', 'A handle opens the body and the parts that touch food or medicine come out, so you can wash them and nothing is left behind for the next dose.']
   ];
   var list = document.getElementById('faqList');
